@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Custom theme color dialog: live scheme preview, rainbow hue slider, tone
+     sliders and a hex field. Layout/logic follow Copper's dialog structure,
+     adapted to ModBundle's ThemeManager (hue-step generated schemes). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true"
+    android:overScrollMode="never">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Pick a color to build your theme from. Works on every Android version."
+            android:textColor="?attr/colorOnSurfaceVariant"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/theme_color_preview_primary"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="2"/>
+
+            <View
+                android:id="@+id/theme_color_preview_container"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"/>
+
+            <View
+                android:id="@+id/theme_color_preview_tertiary"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"/>
+
+            <View
+                android:id="@+id/theme_color_preview_surface"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"/>
+        </LinearLayout>
+
+        <com.maxjubayeryt.modbundle.ui.ExpressiveSeekBar
+            android:id="@+id/theme_color_hue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:max="359"
+            android:minHeight="28dp"
+            android:maxHeight="28dp"
+            android:progressDrawable="@android:color/transparent"/>
+
+        <TextView
+            android:id="@+id/theme_color_lightness_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Accent lightness"
+            android:textColor="?attr/colorOnSurface"/>
+
+        <com.maxjubayeryt.modbundle.ui.ExpressiveSeekBar
+            android:id="@+id/theme_color_lightness"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="4"/>
+
+        <TextView
+            android:id="@+id/theme_color_darkness_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Background darkness"
+            android:textColor="?attr/colorOnSurface"/>
+
+        <com.maxjubayeryt.modbundle.ui.ExpressiveSeekBar
+            android:id="@+id/theme_color_darkness"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="4"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="Hex color"
+            style="@style/Widget.App.TextInput">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/theme_color_hex"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:digits="0123456789abcdefABCDEF#"
+                android:imeOptions="actionDone|flagNoExtractUi"
+                android:inputType="textNoSuggestions|textCapCharacters"
+                android:maxLength="7"
+                android:minHeight="56dp"
+                android:singleLine="true"/>
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+</ScrollView>

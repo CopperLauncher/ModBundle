@@ -6,7 +6,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.appcompat.app.AlertDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.progressindicator.CircularProgressIndicator;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.maxjubayeryt.modbundle.utils.ThemeColors;
 
@@ -26,7 +25,7 @@ public class M3ProgressDialog {
     private final AlertDialog dialog;
     private final TextView titleView;
     private final TextView messageView;
-    private final CircularProgressIndicator spinner;
+    private final com.maxjubayeryt.modbundle.ui.ExpressiveLoadingView spinner;
     private LinearProgressIndicator bar;
     private final LinearLayout root;
 
@@ -51,7 +50,7 @@ public class M3ProgressDialog {
         rowParams.topMargin = dp(8);
         root.addView(row, rowParams);
 
-        spinner = new CircularProgressIndicator(ctx);
+        spinner = new com.maxjubayeryt.modbundle.ui.ExpressiveLoadingView(ctx);
         spinner.setIndeterminate(true);
         LinearLayout.LayoutParams spinnerParams = new LinearLayout.LayoutParams(dp(32), dp(32));
         spinnerParams.setMarginEnd(dp(20));

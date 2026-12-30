@@ -296,6 +296,8 @@ public class ModDetailActivity extends AppCompatActivity {
             Toast.makeText(this, "Worlds need an instance folder with a file path", Toast.LENGTH_LONG).show();
             return true;
         }
+        final String taskToken = com.maxjubayeryt.modbundle.utils.TaskTracker.newToken("install");
+        com.maxjubayeryt.modbundle.utils.TaskTracker.begin(taskToken, "Installing " + mod.title);
         com.maxjubayeryt.modbundle.ui.M3ProgressDialog pDialog = new com.maxjubayeryt.modbundle.ui.M3ProgressDialog(this);
         pDialog.setTitle("Installing " + mod.title);
         pDialog.setMessage("Downloading…");
@@ -320,6 +322,7 @@ public class ModDetailActivity extends AppCompatActivity {
                 final String failText = error;
                 handler.post(() -> {
                     pDialog.dismiss();
+                    com.maxjubayeryt.modbundle.utils.TaskTracker.end(taskToken);
                     if (failText != null) Toast.makeText(ModDetailActivity.this, "World install failed: " + failText, Toast.LENGTH_LONG).show();
                     else { Toast.makeText(ModDetailActivity.this, mod.title + " installed!", Toast.LENGTH_SHORT).show(); finish(); }
                 });
@@ -327,6 +330,7 @@ public class ModDetailActivity extends AppCompatActivity {
             public void onError(String error) {
                 handler.post(() -> {
                     pDialog.dismiss();
+                    com.maxjubayeryt.modbundle.utils.TaskTracker.end(taskToken);
                     Toast.makeText(ModDetailActivity.this, "Install failed: " + error, Toast.LENGTH_LONG).show();
                 });
             }
@@ -342,6 +346,8 @@ public class ModDetailActivity extends AppCompatActivity {
                          : "shader".equals(projectType) ? "shaderpacks"
                          : "datapack".equals(projectType) ? "saves/" + pendingDatapackWorld + "/datapacks" : "mods";
 
+        final String taskToken = com.maxjubayeryt.modbundle.utils.TaskTracker.newToken("install");
+        com.maxjubayeryt.modbundle.utils.TaskTracker.begin(taskToken, "Installing " + mod.title);
         com.maxjubayeryt.modbundle.ui.M3ProgressDialog pDialog = new com.maxjubayeryt.modbundle.ui.M3ProgressDialog(this);
         pDialog.setTitle("Installing " + mod.title);
         pDialog.setMessage("Downloading\u2026");
@@ -357,6 +363,7 @@ public class ModDetailActivity extends AppCompatActivity {
             public void onSuccess(String fileName) {
                 handler.post(() -> {
                     pDialog.dismiss();
+                    com.maxjubayeryt.modbundle.utils.TaskTracker.end(taskToken);
                     Toast.makeText(ModDetailActivity.this, mod.title + " installed!", Toast.LENGTH_SHORT).show();
                     finish();
                 });
@@ -364,6 +371,7 @@ public class ModDetailActivity extends AppCompatActivity {
             public void onError(String error) {
                 handler.post(() -> {
                     pDialog.dismiss();
+                    com.maxjubayeryt.modbundle.utils.TaskTracker.end(taskToken);
                     Toast.makeText(ModDetailActivity.this, "Install failed: " + error, Toast.LENGTH_LONG).show();
                 });
             }
@@ -463,6 +471,8 @@ public class ModDetailActivity extends AppCompatActivity {
         if (version.loaders != null && !version.loaders.isEmpty())
             loader = version.loaders.get(0);
 
+        final String taskToken = com.maxjubayeryt.modbundle.utils.TaskTracker.newToken("install");
+        com.maxjubayeryt.modbundle.utils.TaskTracker.begin(taskToken, "Installing " + mod.title);
         com.maxjubayeryt.modbundle.ui.M3ProgressDialog pDialog = new com.maxjubayeryt.modbundle.ui.M3ProgressDialog(this);
         pDialog.setTitle("Installing " + mod.title);
         pDialog.setMessage("Downloading…");
@@ -478,6 +488,7 @@ public class ModDetailActivity extends AppCompatActivity {
             public void onSuccess(String fileName) {
                 handler.post(() -> {
                     pDialog.dismiss();
+                    com.maxjubayeryt.modbundle.utils.TaskTracker.end(taskToken);
                     Toast.makeText(ModDetailActivity.this, mod.title + " installed!", Toast.LENGTH_SHORT).show();
                     finish();
                 });
@@ -485,6 +496,7 @@ public class ModDetailActivity extends AppCompatActivity {
             public void onError(String error) {
                 handler.post(() -> {
                     pDialog.dismiss();
+                    com.maxjubayeryt.modbundle.utils.TaskTracker.end(taskToken);
                     Toast.makeText(ModDetailActivity.this, "Install failed: " + error, Toast.LENGTH_LONG).show();
                 });
             }

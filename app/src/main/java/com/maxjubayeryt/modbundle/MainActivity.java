@@ -39,6 +39,7 @@ import com.maxjubayeryt.modbundle.ui.ScreenshotAdapter;
 import com.maxjubayeryt.modbundle.utils.AnimationManager;
 import com.maxjubayeryt.modbundle.utils.ThemeManager;
 import com.maxjubayeryt.modbundle.utils.ThemeColors;
+import com.maxjubayeryt.modbundle.utils.TaskTracker;
 import com.maxjubayeryt.modbundle.utils.WorldFileUtils;
 import androidx.recyclerview.widget.GridLayoutManager;
 import android.view.LayoutInflater;
@@ -99,6 +100,10 @@ public class MainActivity extends AppCompatActivity {
     private TextView paneDetailTitle, paneDetailMeta, paneDetailDesc;
     private Button paneDetailPrimary, paneDetailSecondary;
     private Runnable panePrimaryAction, paneSecondaryAction;
+    private View taskPill;
+    private TextView taskPillLabel, taskPillCount;
+    private String updateCheckToken;
+    private final TaskTracker.Listener taskPillListener = () -> handler.post(this::updateTaskPill);
     private String currentInstalledType = "mods";
     private android.widget.Button btnCheckUpdates;
     private android.widget.Button btnUpdateAll;
@@ -209,6 +214,13 @@ public class MainActivity extends AppCompatActivity {
         screenshotsRecycler = findViewById(R.id.screenshots_recycler);
         emptyWorlds = findViewById(R.id.empty_worlds);
         emptyScreenshots = findViewById(R.id.empty_screenshots);
+        taskPill = findViewById(R.id.task_pill);
+        if (taskPill != null) {
+            taskPillLabel = taskPill.findViewById(R.id.task_pill_label);
+            taskPillCount = taskPill.findViewById(R.id.task_pill_count);
+            TaskTracker.addListener(taskPillListener);
+            updateTaskPill();
+        }
         paneDetail = findViewById(R.id.pane_detail);
         if (paneDetail != null) {
             paneDetailIcon = paneDetail.findViewById(R.id.pane_detail_icon);
@@ -709,6 +721,7 @@ public class MainActivity extends AppCompatActivity {
     private void quickInstall(ModResult mod) {
         final String projectId = mod.projectId;
         modAdapter.setInstalling(projectId, true);
+        TaskTracker.begin("install-" + projectId, "Installing " + (mod.title != null ? mod.title : "content"));
 
         String version = getSelectedVersion();
         // Resource packs/shaders aren't loader-specific — same reason searchMods() skips it.
@@ -767,6 +780,7 @@ public class MainActivity extends AppCompatActivity {
             public void onSuccess(String fileName) {
                 handler.post(() -> {
                     modAdapter.setInstalling(projectId, false);
+                    TaskTracker.end("install-" + projectId);
                     quickDatapackWorld = null;
                     if (supersededFile != null && !supersededFile.equals(file.filename)) {
                         deleteInstalledFileByName(destType, supersededFile);
@@ -810,6 +824,7 @@ public class MainActivity extends AppCompatActivity {
                     final String failText = error;
                     handler.post(() -> {
                         modAdapter.setInstalling(projectId, false);
+                        TaskTracker.end("install-" + projectId);
                         if (failText != null) Toast.makeText(MainActivity.this, "World install failed: " + failText, Toast.LENGTH_LONG).show();
                         else Toast.makeText(MainActivity.this, "World installed", Toast.LENGTH_SHORT).show();
                     });
@@ -854,6 +869,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void failQuickInstall(String projectId, String message) {
         modAdapter.setInstalling(projectId, false);
+        TaskTracker.end("install-" + projectId);
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 
@@ -1341,6 +1357,8 @@ public class MainActivity extends AppCompatActivity {
             hasMoreResults = true;
         }
 
+        final String searchToken = TaskTracker.newToken("search");
+        TaskTracker.begin(searchToken, "Searching…");
         isLoading = true;
         browseProgress.setVisibility(View.VISIBLE);
         emptyBrowse.setVisibility(View.GONE);
@@ -1356,6 +1374,7 @@ public class MainActivity extends AppCompatActivity {
             curseForgeApi.searchMods(currentQuery, version, loader, currentOffset, currentProjectType, results -> {
                 runOnUiThread(() -> {
                     browseProgress.setVisibility(android.view.View.GONE);
+                    TaskTracker.end(searchToken);
                     isLoading = false;
                     if (reset) { modAdapter.getMods().clear(); modAdapter.notifyDataSetChanged(); }
                     if (results.isEmpty()) {
@@ -1370,6 +1389,7 @@ public class MainActivity extends AppCompatActivity {
                 });
             }, error -> runOnUiThread(() -> {
                 browseProgress.setVisibility(android.view.View.GONE);
+                TaskTracker.end(searchToken);
                 isLoading = false;
                 Toast.makeText(this, "CurseForge error: " + error, Toast.LENGTH_SHORT).show();
             }));
@@ -1379,6 +1399,7 @@ public class MainActivity extends AppCompatActivity {
             public void onSuccess(SearchResponse result) {
                 handler.post(() -> {
                     isLoading = false;
+                    TaskTracker.end(searchToken);
                     browseProgress.setVisibility(View.GONE);
                     if (result.hits != null) {
                         for (ModResult mod : result.hits) {
@@ -1398,6 +1419,7 @@ public class MainActivity extends AppCompatActivity {
             public void onError(String error) {
                 handler.post(() -> {
                     isLoading = false;
+                    TaskTracker.end(searchToken);
                     browseProgress.setVisibility(View.GONE);
                     Toast.makeText(MainActivity.this, "Error: " + error, Toast.LENGTH_SHORT).show();
                     emptyBrowse.setVisibility(modResults.isEmpty() ? View.VISIBLE : View.GONE);
@@ -1590,6 +1612,8 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         if (!"mods".equals(currentInstalledType) && !"shaderpacks".equals(currentInstalledType) && !"resourcepacks".equals(currentInstalledType)) return;
+        updateCheckToken = TaskTracker.newToken("updates");
+        TaskTracker.begin(updateCheckToken, "Checking for updates…");
         btnCheckUpdates.setEnabled(false);
         btnCheckUpdates.setText("Checking...");
         if (btnUpdateAll != null) btnUpdateAll.setVisibility(View.GONE);
@@ -1666,6 +1690,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void finishCheckUpdates(int updatesFound) {
+        if (updateCheckToken != null) { TaskTracker.end(updateCheckToken); updateCheckToken = null; }
         handler.post(() -> {
             if (btnCheckUpdates != null) { btnCheckUpdates.setEnabled(true); btnCheckUpdates.setText("Check Updates"); }
             if (btnUpdateAll != null) btnUpdateAll.setVisibility(updatesFound > 0 ? View.VISIBLE : View.GONE);
@@ -1860,6 +1885,7 @@ public class MainActivity extends AppCompatActivity {
         // it — this used to be declared later in the method, which doesn't compile since
         // the callback captures it before it's in scope.
         final String destType = currentInstalledType;
+        if (oldFileName != null) TaskTracker.begin("update-" + oldFileName, "Updating " + oldFileName);
 
         // Inline per-row spinner instead of a dialog that blocks the whole screen for one
         // mod's update — see setUpdating() in InstalledModsAdapter.
@@ -1869,7 +1895,7 @@ public class MainActivity extends AppCompatActivity {
             public void onProgress(String fileName, int percent) {}
             public void onSuccess(String fileName) {
                 handler.post(() -> {
-                    if (oldFileName != null) installedAdapter.setUpdating(oldFileName, false);
+                    if (oldFileName != null) { installedAdapter.setUpdating(oldFileName, false); TaskTracker.end("update-" + oldFileName); }
                     // Remove this mod's update entry from cache
                     installedAdapter.getMetaCache().remove(meta.latestFileName);
                     if (oldFileName != null) com.maxjubayeryt.modbundle.utils.ContentNameResolver.invalidate(oldFileName);
@@ -1887,7 +1913,7 @@ public class MainActivity extends AppCompatActivity {
                 });
             }
             public void onError(String error) { handler.post(() -> {
-                if (oldFileName != null) installedAdapter.setUpdating(oldFileName, false);
+                if (oldFileName != null) { installedAdapter.setUpdating(oldFileName, false); TaskTracker.end("update-" + oldFileName); }
                 Toast.makeText(MainActivity.this, "Update failed", Toast.LENGTH_SHORT).show();
             }); }
         };
@@ -1936,8 +1962,10 @@ public class MainActivity extends AppCompatActivity {
         // captured up front so a stale result from a since-abandoned tab switch is dropped
         // instead of overwriting the list for whichever tab is now showing.
         final String requestedType = currentInstalledType;
-        if ("worlds".equals(requestedType)) { refreshWorlds(); return; }
-        if ("screenshots".equals(requestedType)) { refreshScreenshots(); return; }
+        final String listToken = TaskTracker.newToken("list");
+        TaskTracker.begin(listToken, "Loading content…");
+        if ("worlds".equals(requestedType)) { TaskTracker.end(listToken); refreshWorlds(); return; }
+        if ("screenshots".equals(requestedType)) { TaskTracker.end(listToken); refreshScreenshots(); return; }
         // Coming back from Worlds/Screenshots: their panes must not stay visible
         // under/beside the file list (weight siblings in the same column).
         if (worldsRecycler != null) worldsRecycler.setVisibility(View.GONE);
@@ -2014,6 +2042,7 @@ public class MainActivity extends AppCompatActivity {
             });
 
             handler.post(() -> {
+                TaskTracker.end(listToken);
                 if (!requestedType.equals(currentInstalledType)) return; // user switched tabs while this was loading
                 // Show the content right now, without any icon/name resolution competing with
                 // the first layout pass; those are switched on once the rows are on screen.
@@ -2223,6 +2252,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void refreshWorlds() {
+        final String token = TaskTracker.newToken("worlds");
+        TaskTracker.begin(token, "Loading worlds…");
         ensureWorldAndScreenshotAdapters();
         final String requestedType = currentInstalledType;
         showOnlyInstalledPane(worldsRecycler, null);
@@ -2241,6 +2272,7 @@ public class MainActivity extends AppCompatActivity {
             }
             final String errorText = error;
             handler.post(() -> {
+                TaskTracker.end(token);
                 if (!requestedType.equals(currentInstalledType)) return;
                 if (errorText != null) {
                     Toast.makeText(MainActivity.this, errorText, Toast.LENGTH_LONG).show();
@@ -2256,6 +2288,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void refreshScreenshots() {
+        final String token = TaskTracker.newToken("screenshots");
+        TaskTracker.begin(token, "Loading screenshots…");
         ensureWorldAndScreenshotAdapters();
         final String requestedType = currentInstalledType;
         showOnlyInstalledPane(screenshotsRecycler, null);
@@ -2268,6 +2302,7 @@ public class MainActivity extends AppCompatActivity {
             else loaded.addAll(Arrays.asList(WorldFileUtils.listScreenshots(gameDir)));
             final String errorText = error;
             handler.post(() -> {
+                TaskTracker.end(token);
                 if (!requestedType.equals(currentInstalledType)) return;
                 if (errorText != null) {
                     Toast.makeText(MainActivity.this, errorText, Toast.LENGTH_LONG).show();
@@ -2433,6 +2468,8 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(this, "Expected a " + ext + " file for " + installedTypeLabel(type), Toast.LENGTH_LONG).show();
             return;
         }
+        final String importToken = TaskTracker.newToken("import");
+        TaskTracker.begin(importToken, "Importing " + pickedName);
         Toast.makeText(this, "Importing…", Toast.LENGTH_SHORT).show();
         sBgExecutor.execute(() -> {
             boolean ok = false;
@@ -2478,6 +2515,7 @@ public class MainActivity extends AppCompatActivity {
             final boolean success = ok;
             final String failText = error;
             handler.post(() -> {
+                TaskTracker.end(importToken);
                 if (success) {
                     Toast.makeText(MainActivity.this, "Imported " + pickedName, Toast.LENGTH_SHORT).show();
                     if (currentInstalledType.equals(type)) refreshInstalled();
@@ -2537,46 +2575,149 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void showCustomColorDialog() {
-        LinearLayout column = new LinearLayout(this);
-        column.setOrientation(LinearLayout.VERTICAL);
-        int pad = (int) (20 * getResources().getDisplayMetrics().density);
-        column.setPadding(pad, pad, pad, pad);
-        TextView hint = new TextView(this);
-        hint.setText("Pick a hue — the closest generated scheme is applied, then your lightness/darkness settings on top.");
-        hint.setTextColor(ThemeColors.onSurfaceVariant(hint));
-        column.addView(hint);
-        int swatch = (int) (38 * getResources().getDisplayMetrics().density);
-        LinearLayout row = null;
-        final android.app.Dialog[] holder = new android.app.Dialog[1];
-        for (int hue = 0; hue < 360; hue += 10) {
-            if (row == null || row.getChildCount() >= 6) {
-                row = new LinearLayout(this);
-                row.setOrientation(LinearLayout.HORIZONTAL);
-                column.addView(row);
+        View content = LayoutInflater.from(this).inflate(R.layout.dialog_theme_color, null);
+        View previewPrimary = content.findViewById(R.id.theme_color_preview_primary);
+        View previewContainer = content.findViewById(R.id.theme_color_preview_container);
+        View previewTertiary = content.findViewById(R.id.theme_color_preview_tertiary);
+        View previewSurface = content.findViewById(R.id.theme_color_preview_surface);
+        SeekBar hueBar = content.findViewById(R.id.theme_color_hue);
+        SeekBar lightnessBar = content.findViewById(R.id.theme_color_lightness);
+        SeekBar darknessBar = content.findViewById(R.id.theme_color_darkness);
+        TextView lightnessLabel = content.findViewById(R.id.theme_color_lightness_label);
+        TextView darknessLabel = content.findViewById(R.id.theme_color_darkness_label);
+        android.widget.EditText hexEdit = content.findViewById(R.id.theme_color_hex);
+
+        float density = getResources().getDisplayMetrics().density;
+        int[] hueColors = {0xFFFF0000, 0xFFFFFF00, 0xFF00FF00, 0xFF00FFFF, 0xFF0000FF, 0xFFFF00FF, 0xFFFF0000};
+        android.graphics.drawable.GradientDrawable rainbow = new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT, hueColors);
+        rainbow.setCornerRadius(14 * density);
+        rainbow.setSize(-1, (int) (14 * density));
+        hueBar.setBackground(new android.graphics.drawable.InsetDrawable(rainbow,
+                (int) (14 * density), (int) (7 * density), (int) (14 * density), (int) (7 * density)));
+        // White bar thumb on the rainbow track
+        android.graphics.drawable.GradientDrawable hueThumb = new android.graphics.drawable.GradientDrawable();
+        hueThumb.setColor(0xFFFFFFFF);
+        hueThumb.setCornerRadius(2 * density);
+        hueThumb.setSize(Math.round(4 * density), Math.round(28 * density));
+        hueBar.setThumb(hueThumb);
+
+        boolean dark = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+        final int[] selected = {prefs.getCustomColor() | 0xFF000000};
+        final boolean[] updating = {false};
+        lightnessBar.setProgress(prefs.getCustomLightness() + ThemeManager.MAX_LIGHTNESS);
+        darknessBar.setProgress(prefs.getCustomDarkness());
+
+        java.util.function.Supplier<Float> hueOfSelected = () -> {
+            float[] hsv = new float[3];
+            android.graphics.Color.colorToHSV(selected[0], hsv);
+            return hsv[0];
+        };
+        Runnable refreshPreview = () -> {
+            float hue = hueOfSelected.get();
+            int lightness = lightnessBar.getProgress() - ThemeManager.MAX_LIGHTNESS;
+            int darkness = darknessBar.getProgress();
+            setPreviewColor(previewPrimary, hsl(hue, 0.55f, clampTone(ThemeManager.accentTone(dark ? 80 : 40, lightness, dark))));
+            setPreviewColor(previewContainer, hsl(hue, 0.5f, clampTone(ThemeManager.accentTone(dark ? 30 : 90, lightness, dark))));
+            setPreviewColor(previewTertiary, hsl((hue + 60) % 360, 0.35f, clampTone(ThemeManager.accentTone(dark ? 80 : 40, lightness, dark))));
+            setPreviewColor(previewSurface, hsl(hue, 0.12f, clampTone(ThemeManager.backgroundTone(darkness, dark))));
+            lightnessLabel.setText("Accent lightness: " + (lightness > 0 ? "+" + lightness : String.valueOf(lightness)));
+            darknessLabel.setText("Background darkness: " + darkness);
+        };
+        SeekBar.OnSeekBarChangeListener toneListener = new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar sb, int progress, boolean fromUser) { if (fromUser) refreshPreview.run(); }
+            public void onStartTrackingTouch(SeekBar sb) {}
+            public void onStopTrackingTouch(SeekBar sb) {}
+        };
+        lightnessBar.setOnSeekBarChangeListener(toneListener);
+        darknessBar.setOnSeekBarChangeListener(toneListener);
+
+        float[] hsv = new float[3];
+        android.graphics.Color.colorToHSV(selected[0], hsv);
+        hueBar.setProgress(Math.min(359, Math.round(hsv[0])));
+        hexEdit.setText(String.format(java.util.Locale.ROOT, "#%06X", selected[0] & 0xFFFFFF));
+        refreshPreview.run();
+
+        hueBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar sb, int progress, boolean fromUser) {
+                if (!fromUser) return;
+                float[] cur = new float[3];
+                android.graphics.Color.colorToHSV(selected[0], cur);
+                selected[0] = android.graphics.Color.HSVToColor(new float[]{progress, cur[1], cur[2]});
+                updating[0] = true;
+                hexEdit.setText(String.format(java.util.Locale.ROOT, "#%06X", selected[0] & 0xFFFFFF));
+                updating[0] = false;
+                refreshPreview.run();
             }
-            final int color = android.graphics.Color.HSVToColor(new float[]{hue, 0.75f, 0.9f});
-            View sw = new View(this);
-            sw.setBackgroundColor(color);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(swatch, swatch);
-            int m = (int) (4 * getResources().getDisplayMetrics().density);
-            lp.setMargins(m, m, m, m);
-            sw.setLayoutParams(lp);
-            sw.setOnClickListener(v -> {
-                prefs.saveCustomColor(color);
-                if (holder[0] != null) holder[0].dismiss();
-                recreate();
-            });
-            AnimationManager.springPress(sw);
-            row.addView(sw);
-        }
-        ScrollView scroll = new ScrollView(this);
-        scroll.addView(column);
-        holder[0] = new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            public void onStartTrackingTouch(SeekBar sb) {}
+            public void onStopTrackingTouch(SeekBar sb) {}
+        });
+        hexEdit.addTextChangedListener(new TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            public void afterTextChanged(Editable s) {
+                if (updating[0]) return;
+                String text = s.toString().replace("#", "");
+                if (text.length() != 6) return;
+                try {
+                    int color = android.graphics.Color.parseColor("#" + text) | 0xFF000000;
+                    selected[0] = color;
+                    float[] parsed = new float[3];
+                    android.graphics.Color.colorToHSV(color, parsed);
+                    hueBar.setProgress(Math.min(359, Math.round(parsed[0])));
+                    refreshPreview.run();
+                } catch (IllegalArgumentException ignored) {}
+            }
+        });
+
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                 .setTitle("Custom color")
-                .setView(scroll)
-                .setNegativeButton("Cancel", null)
-                .create();
-        holder[0].show();
+                .setView(content)
+                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                    prefs.saveCustomColor(selected[0] | 0xFF000000);
+                    prefs.saveCustomLightness(lightnessBar.getProgress() - ThemeManager.MAX_LIGHTNESS);
+                    prefs.saveCustomDarkness(darknessBar.getProgress());
+                    recreate();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .setNeutralButton("Reset", (d, w) -> {
+                    prefs.saveCustomColor(ThemeManager.DEFAULT_CUSTOM_COLOR);
+                    prefs.saveCustomLightness(0);
+                    prefs.saveCustomDarkness(0);
+                    recreate();
+                })
+                .show();
+    }
+
+    private static int clampTone(double tone) {
+        return (int) Math.max(0, Math.min(100, Math.round(tone)));
+    }
+
+    private static int hsl(float hue, float saturation, int tone) {
+        float l = tone / 100f;
+        float c = (1f - Math.abs(2f * l - 1f)) * saturation;
+        float x = c * (1f - Math.abs(((hue / 60f) % 2f) - 1f));
+        float m = l - c / 2f;
+        float r, g, b;
+        int sector = (int) (hue / 60f) % 6;
+        switch (sector) {
+            case 0: r = c; g = x; b = 0; break;
+            case 1: r = x; g = c; b = 0; break;
+            case 2: r = 0; g = c; b = x; break;
+            case 3: r = 0; g = x; b = c; break;
+            case 4: r = x; g = 0; b = c; break;
+            default: r = c; g = 0; b = x; break;
+        }
+        return android.graphics.Color.rgb(
+                Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255));
+    }
+
+    private void setPreviewColor(View view, int color) {
+        android.graphics.drawable.GradientDrawable drawable = new android.graphics.drawable.GradientDrawable();
+        drawable.setColor(color);
+        drawable.setCornerRadius(16 * getResources().getDisplayMetrics().density);
+        view.setBackground(drawable);
     }
 
     private void openFolderPicker() {
@@ -2787,6 +2928,30 @@ public class MainActivity extends AppCompatActivity {
         pendingMetaCacheRefresh = () -> { installedAdapter.notifyDataSetChanged(); pendingMetaCacheRefresh = null; };
         handler.postDelayed(pendingMetaCacheRefresh, 150);
     }
+    private void updateTaskPill() {
+        if (taskPill == null) return;
+        int count = TaskTracker.count();
+        if (count <= 0) { taskPill.setVisibility(View.GONE); return; }
+        taskPill.setVisibility(View.VISIBLE);
+        String label = TaskTracker.latestLabel();
+        int progress = TaskTracker.latestProgress();
+        if (taskPillLabel != null) {
+            taskPillLabel.setText(label != null ? label : "Working…");
+            if (progress >= 0 && count == 1) taskPillLabel.setText(taskPillLabel.getText() + " · " + progress + "%");
+        }
+        if (taskPillCount != null) {
+            taskPillCount.setVisibility(count > 1 ? View.VISIBLE : View.GONE);
+            taskPillCount.setText(String.valueOf(count));
+        }
+        AnimationManager.fadeIn(taskPill);
+    }
+
+    @Override
+    protected void onDestroy() {
+        TaskTracker.removeListener(taskPillListener);
+        super.onDestroy();
+    }
+
     private String getSelectedVersion() {
         return "Any".equalsIgnoreCase(currentGameVersion) ? "" : currentGameVersion;
     }

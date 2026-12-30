@@ -187,7 +187,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
-                <ProgressBar
+                <com.maxjubayeryt.modbundle.ui.ExpressiveLoadingView
                     android:id="@+id/detail_versions_progress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -207,7 +207,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:visibility="gone">
-                <ProgressBar
+                <com.maxjubayeryt.modbundle.ui.ExpressiveLoadingView
                     android:id="@+id/detail_desc_progress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -234,7 +234,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:visibility="gone">
-                <ProgressBar
+                <com.maxjubayeryt.modbundle.ui.ExpressiveLoadingView
                     android:id="@+id/detail_gallery_progress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -261,7 +261,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:visibility="gone">
-                <ProgressBar
+                <com.maxjubayeryt.modbundle.ui.ExpressiveLoadingView
                     android:id="@+id/detail_changelog_progress"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

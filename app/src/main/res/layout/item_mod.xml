@@ -77,12 +77,11 @@
             android:insetBottom="0dp"
             android:paddingHorizontal="10dp"/>
 
-        <com.google.android.material.progressindicator.CircularProgressIndicator
+        <com.maxjubayeryt.modbundle.ui.ExpressiveLoadingView
             android:id="@+id/progress_row_install"
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:indeterminate="true"
-            android:visibility="gone"/>
+            android:indeterminate="true"/>
     </LinearLayout>
 
 </LinearLayout>

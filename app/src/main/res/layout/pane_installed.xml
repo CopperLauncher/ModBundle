@@ -185,10 +185,11 @@
                 android:orientation="vertical"
                 android:gravity="center"
                 android:visibility="gone">
-                <com.google.android.material.progressindicator.CircularProgressIndicator
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:indeterminate="true"/>
+                <com.maxjubayeryt.modbundle.ui.ExpressiveLoadingView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            app:loaderContained="true"
+            android:indeterminate="true"/>
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
