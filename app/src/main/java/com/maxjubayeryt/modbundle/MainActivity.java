@@ -1202,12 +1202,14 @@ public class MainActivity extends AppCompatActivity {
 
         btnCheckUpdates.setOnClickListener(v -> checkUpdates());
         btnUpdateAll.setOnClickListener(v -> {
+            boolean startedAny = false;
             for (Object mod : new java.util.ArrayList<>(installedMods)) {
                 String fileName = (mod instanceof androidx.documentfile.provider.DocumentFile)
                         ? ((androidx.documentfile.provider.DocumentFile) mod).getName() : ((java.io.File) mod).getName();
                 com.maxjubayeryt.modbundle.utils.ModMetadata meta = fileName != null ? installedAdapter.getMetaCache().get(fileName) : null;
-                if (meta != null && meta.hasUpdate) performUpdate(mod, meta);
+                if (meta != null && meta.hasUpdate) { performUpdate(mod, meta); startedAny = true; }
             }
+            if (!startedAny) refreshUpdateAllVisibility();
         });
 
         installedRecycler.setLayoutManager(new LinearLayoutManager(this));
@@ -1690,6 +1692,21 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    /** Update All stays visible only while an installed file still has a pending update. */
+    private void refreshUpdateAllVisibility() {
+        if (btnUpdateAll == null || installedAdapter == null) return;
+        boolean anyPending = false;
+        for (Object mod : installedMods) {
+            String fileName = (mod instanceof androidx.documentfile.provider.DocumentFile)
+                    ? ((androidx.documentfile.provider.DocumentFile) mod).getName() : mod instanceof java.io.File
+                    ? ((java.io.File) mod).getName() : null;
+            if (fileName == null) continue;
+            com.maxjubayeryt.modbundle.utils.ModMetadata meta = installedAdapter.getMetaCache().get(fileName);
+            if (meta != null && meta.hasUpdate) { anyPending = true; break; }
+        }
+        btnUpdateAll.setVisibility(anyPending ? View.VISIBLE : View.GONE);
+    }
+
     private void finishCheckUpdates(int updatesFound) {
         if (updateCheckToken != null) { TaskTracker.end(updateCheckToken); updateCheckToken = null; }
         handler.post(() -> {
@@ -1897,8 +1914,12 @@ public class MainActivity extends AppCompatActivity {
             public void onSuccess(String fileName) {
                 handler.post(() -> {
                     if (oldFileName != null) { installedAdapter.setUpdating(oldFileName, false); TaskTracker.end("update-" + oldFileName); }
-                    // Remove this mod's update entry from cache
+                    // Remove this mod's update entry from cache. Entries are keyed by the
+                    // installed (old) filename, so removing only by the new name left the
+                    // stale hasUpdate entry behind — which kept Update All visible forever.
                     installedAdapter.getMetaCache().remove(meta.latestFileName);
+                    if (oldFileName != null) installedAdapter.getMetaCache().remove(oldFileName);
+                    installedAdapter.getMetaCache().remove(fileName);
                     if (oldFileName != null) com.maxjubayeryt.modbundle.utils.ContentNameResolver.invalidate(oldFileName);
                     // Swaps in the new file reference at the same row instead of a full
                     // refreshInstalled() re-scan + notifyDataSetChanged() of everything —
@@ -1910,11 +1931,13 @@ public class MainActivity extends AppCompatActivity {
                     } else {
                         refreshInstalled(); // couldn't resolve the new file — fall back safely
                     }
+                    refreshUpdateAllVisibility();
                     Toast.makeText(MainActivity.this, "Updated!", Toast.LENGTH_SHORT).show();
                 });
             }
             public void onError(String error) { handler.post(() -> {
                 if (oldFileName != null) { installedAdapter.setUpdating(oldFileName, false); TaskTracker.end("update-" + oldFileName); }
+                refreshUpdateAllVisibility();
                 Toast.makeText(MainActivity.this, "Update failed", Toast.LENGTH_SHORT).show();
             }); }
         };
