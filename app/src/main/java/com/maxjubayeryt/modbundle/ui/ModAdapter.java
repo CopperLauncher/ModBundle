@@ -171,7 +171,7 @@ public class ModAdapter extends RecyclerView.Adapter<ModAdapter.ModViewHolder> {
         ImageView icon;
         TextView title, description, downloads;
         Button installButton;
-        com.google.android.material.progressindicator.CircularProgressIndicator installProgress;
+        android.widget.ProgressBar installProgress; // ExpressiveLoadingView in the layout
 
         ModViewHolder(View itemView) {
             super(itemView);

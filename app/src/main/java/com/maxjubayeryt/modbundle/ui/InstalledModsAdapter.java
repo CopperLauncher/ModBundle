@@ -241,7 +241,7 @@ public class InstalledModsAdapter extends RecyclerView.Adapter<InstalledModsAdap
         TextView name, size, typeBadge;
         ImageButton btnDelete, btnUpdate, btnSwitchVersion;
         com.google.android.material.materialswitch.MaterialSwitch switchEnabled;
-        com.google.android.material.progressindicator.CircularProgressIndicator progressUpdate;
+        android.widget.ProgressBar progressUpdate; // ExpressiveLoadingView in the layout
         ViewHolder(View v) {
             super(v);
             checkbox = v.findViewById(R.id.mod_checkbox);
