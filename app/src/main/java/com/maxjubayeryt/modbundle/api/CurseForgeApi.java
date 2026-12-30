@@ -31,6 +31,8 @@ public class CurseForgeApi {
                 int classId = 6; // mods
                 if ("resourcepack".equals(projectType)) classId = 12;
                 else if ("shader".equals(projectType)) classId = 6552;
+                else if ("datapack".equals(projectType)) classId = 6945;
+                else if ("world".equals(projectType)) classId = 17;
                 StringBuilder url = new StringBuilder(BASE + "/mods/search?gameId=432&classId=" + classId + "&pageSize=20&index=" + offset);
                 if (query != null && !query.isEmpty()) url.append("&searchFilter=").append(encode(query));
                 if (gameVersion != null && !gameVersion.isEmpty() && !gameVersion.equals("Any"))

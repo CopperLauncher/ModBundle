@@ -41,6 +41,7 @@ public class ModDetailActivity extends AppCompatActivity {
     private ModResult mod;
     private String projectType;
     private ModDownloader downloader;
+    private String pendingDatapackWorld;
     private PrefManager prefs;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final ModrinthApi api = new ModrinthApi();
@@ -243,9 +244,103 @@ public class ModDetailActivity extends AppCompatActivity {
                 .show();
     }
 
+
+    private java.util.List<String> listWorldNames() {
+        java.util.List<String> names = new java.util.ArrayList<>();
+        Uri uri = prefs.getInstanceUri();
+        if (uri != null && "file".equals(uri.getScheme())) {
+            java.io.File gameDir = new java.io.File(uri.getPath());
+            for (java.io.File w : com.maxjubayeryt.modbundle.utils.WorldFileUtils.listWorlds(gameDir)) names.add(w.getName());
+            return names;
+        }
+        try {
+            androidx.documentfile.provider.DocumentFile saves = null;
+            if (uri != null && "content".equals(uri.getScheme())) {
+                androidx.documentfile.provider.DocumentFile root = androidx.documentfile.provider.DocumentFile.fromTreeUri(this, uri);
+                saves = root != null ? root.findFile("saves") : null;
+            }
+            if (saves != null) {
+                for (androidx.documentfile.provider.DocumentFile d : saves.listFiles()) {
+                    if (d.isDirectory() && d.findFile("level.dat") != null && d.getName() != null) names.add(d.getName());
+                }
+            }
+        } catch (Exception ignored) {}
+        return names;
+    }
+
+    private boolean pickDatapackWorldOrDownload(ModVersion version, ModVersion.VersionFile file,
+                                                 java.util.List<ModVersion.Dependency> deps, boolean withDeps) {
+        if (!"datapack".equals(projectType) || pendingDatapackWorld != null) return false;
+        java.util.List<String> worlds = listWorldNames();
+        if (worlds.isEmpty()) {
+            Toast.makeText(this, "No worlds found — create or import a world first", Toast.LENGTH_LONG).show();
+            return true;
+        }
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle("Install datapack into which world?")
+                .setItems(worlds.toArray(new String[0]), (d, w) -> {
+                    pendingDatapackWorld = worlds.get(w);
+                    if (withDeps) startDownload(version, file, deps);
+                    else startDownload(version, file);
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+        return true;
+    }
+
+    private boolean downloadWorldZip(ModVersion version, ModVersion.VersionFile file) {
+        if (!"world".equals(projectType)) return false;
+        Uri uri = prefs.getInstanceUri();
+        final java.io.File gameDir = uri != null && "file".equals(uri.getScheme()) ? new java.io.File(uri.getPath()) : null;
+        if (gameDir == null) {
+            Toast.makeText(this, "Worlds need an instance folder with a file path", Toast.LENGTH_LONG).show();
+            return true;
+        }
+        com.maxjubayeryt.modbundle.ui.M3ProgressDialog pDialog = new com.maxjubayeryt.modbundle.ui.M3ProgressDialog(this);
+        pDialog.setTitle("Installing " + mod.title);
+        pDialog.setMessage("Downloading…");
+        pDialog.setProgressStyle(com.maxjubayeryt.modbundle.ui.M3ProgressDialog.STYLE_HORIZONTAL);
+        pDialog.setMax(100);
+        pDialog.setCancelable(false);
+        pDialog.show();
+        ModDownloader.DownloadCallback callback = new ModDownloader.DownloadCallback() {
+            public void onProgress(String fileName, int percent) {
+                handler.post(() -> { pDialog.setMessage(fileName); pDialog.setProgress(percent); });
+            }
+            public void onSuccess(String fileName) {
+                String error = null;
+                try {
+                    com.maxjubayeryt.modbundle.utils.WorldFileUtils.extractWorldZip(
+                            new java.io.File(getCacheDir(), fileName),
+                            com.maxjubayeryt.modbundle.utils.WorldFileUtils.savesDir(gameDir), mod.title);
+                } catch (Exception e) {
+                    error = e.getMessage() != null ? e.getMessage() : "Extract failed";
+                }
+                new java.io.File(getCacheDir(), fileName).delete();
+                final String failText = error;
+                handler.post(() -> {
+                    pDialog.dismiss();
+                    if (failText != null) Toast.makeText(ModDetailActivity.this, "World install failed: " + failText, Toast.LENGTH_LONG).show();
+                    else { Toast.makeText(ModDetailActivity.this, mod.title + " installed!", Toast.LENGTH_SHORT).show(); finish(); }
+                });
+            }
+            public void onError(String error) {
+                handler.post(() -> {
+                    pDialog.dismiss();
+                    Toast.makeText(ModDetailActivity.this, "Install failed: " + error, Toast.LENGTH_LONG).show();
+                });
+            }
+        };
+        downloader.downloadMod(file, getCacheDir(), new java.util.ArrayList<>(), "", "", callback);
+        return true;
+    }
+
     private void startDownload(ModVersion version, ModVersion.VersionFile file) {
+        if (downloadWorldZip(version, file)) return;
+        if (pickDatapackWorldOrDownload(version, file, null, false)) return;
         String subFolder = "resourcepack".equals(projectType) ? "resourcepacks"
-                         : "shader".equals(projectType) ? "shaderpacks" : "mods";
+                         : "shader".equals(projectType) ? "shaderpacks"
+                         : "datapack".equals(projectType) ? "saves/" + pendingDatapackWorld + "/datapacks" : "mods";
 
         com.maxjubayeryt.modbundle.ui.M3ProgressDialog pDialog = new com.maxjubayeryt.modbundle.ui.M3ProgressDialog(this);
         pDialog.setTitle("Installing " + mod.title);
@@ -357,8 +452,11 @@ public class ModDetailActivity extends AppCompatActivity {
     }
 
     private void startDownload(ModVersion version, ModVersion.VersionFile file, java.util.List<ModVersion.Dependency> dependencies) {
+        if (downloadWorldZip(version, file)) return;
+        if (pickDatapackWorldOrDownload(version, file, dependencies, true)) return;
         String subFolder = "resourcepack".equals(projectType) ? "resourcepacks"
-                         : "shader".equals(projectType) ? "shaderpacks" : "mods";
+                         : "shader".equals(projectType) ? "shaderpacks"
+                         : "datapack".equals(projectType) ? "saves/" + pendingDatapackWorld + "/datapacks" : "mods";
         // Use actual version/loader from the selected mod version
         if (version.gameVersions != null && !version.gameVersions.isEmpty())
             gameVersion = version.gameVersions.get(0);

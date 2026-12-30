@@ -92,6 +92,7 @@ public class MainActivity extends AppCompatActivity {
     private String currentWorld;
     private String currentTab = "browse";
     private String importRequestType;
+    private String quickDatapackWorld;
     // Two-pane landscape detail preview (null in portrait, where detail opens full-screen)
     private View paneDetail;
     private ImageView paneDetailIcon;
@@ -269,8 +270,11 @@ public class MainActivity extends AppCompatActivity {
         layoutInstalled.setVisibility(installed ? View.VISIBLE : View.GONE);
         layoutSettings.setVisibility("settings".equals(tab) ? View.VISIBLE : View.GONE);
         if (layoutInstances != null) layoutInstances.setVisibility("instances".equals(tab) ? View.VISIBLE : View.GONE);
-        if (browse) AnimationManager.enter(layoutBrowse);
-        if (installed) AnimationManager.enter(layoutInstalled);
+        for (View v : new View[]{layoutBrowse, layoutInstalled, layoutSettings, layoutInstances}) {
+            if (v != null) { v.animate().cancel(); v.setAlpha(1f); v.setTranslationY(0f); v.setTranslationX(0f); }
+        }
+        if (browse) AnimationManager.fadeIn(layoutBrowse);
+        if (installed) AnimationManager.fadeIn(layoutInstalled);
         if (isTwoPane()) {
             paneDetail.setVisibility((browse || installed) ? View.VISIBLE : View.GONE);
             if (browse) {
@@ -740,8 +744,19 @@ public class MainActivity extends AppCompatActivity {
 
     private void runQuickDownload(String projectId, ModVersion.VersionFile file,
                                   String versionLabel, String gameVersion, String loader) {
+        if ("datapack".equals(currentProjectType) && quickDatapackWorld == null) {
+            pickWorldForDatapack(() -> runQuickDownload(projectId, file, versionLabel, gameVersion, loader),
+                    () -> { quickDatapackWorld = null; if (modAdapter != null) modAdapter.setInstalling(projectId, false); });
+            return;
+        }
+        if ("world".equals(currentProjectType)) {
+            runQuickDownloadWorld(projectId, file);
+            return;
+        }
         String destType = "mod".equals(currentProjectType) ? "mods"
-                : "resourcepack".equals(currentProjectType) ? "resourcepacks" : "shaderpacks";
+                : "resourcepack".equals(currentProjectType) ? "resourcepacks"
+                : "datapack".equals(currentProjectType) ? "saves/" + quickDatapackWorld + "/datapacks"
+                : "shaderpacks";
         // If this project is already installed under a different filename, this install is
         // really an update — the superseded file has to be removed once the new one lands,
         // or both versions would sit in the folder at once.
@@ -752,6 +767,7 @@ public class MainActivity extends AppCompatActivity {
             public void onSuccess(String fileName) {
                 handler.post(() -> {
                     modAdapter.setInstalling(projectId, false);
+                    quickDatapackWorld = null;
                     if (supersededFile != null && !supersededFile.equals(file.filename)) {
                         deleteInstalledFileByName(destType, supersededFile);
                     }
@@ -761,7 +777,7 @@ public class MainActivity extends AppCompatActivity {
                 });
             }
             public void onError(String error) {
-                handler.post(() -> failQuickInstall(projectId, "Install failed: " + error));
+                handler.post(() -> { quickDatapackWorld = null; failQuickInstall(projectId, "Install failed: " + error); });
             }
         };
 
@@ -775,6 +791,37 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    /** Worlds download as a zip, then extract into saves/ (there is no flat install folder). */
+    private void runQuickDownloadWorld(String projectId, ModVersion.VersionFile file) {
+        final java.io.File gameDir = getLegacyInstanceDir();
+        if (gameDir == null) { failQuickInstall(projectId, "Worlds need an instance folder with a file path"); return; }
+        ModDownloader.DownloadCallback callback = new ModDownloader.DownloadCallback() {
+            public void onProgress(String fileName, int percent) {}
+            public void onSuccess(String fileName) {
+                sBgExecutor.execute(() -> {
+                    java.io.File zip = new java.io.File(getCacheDir(), fileName);
+                    String error = null;
+                    try {
+                        WorldFileUtils.extractWorldZip(zip, WorldFileUtils.savesDir(gameDir), file.filename);
+                    } catch (Exception e) {
+                        error = e.getMessage() != null ? e.getMessage() : "Extract failed";
+                    }
+                    zip.delete();
+                    final String failText = error;
+                    handler.post(() -> {
+                        modAdapter.setInstalling(projectId, false);
+                        if (failText != null) Toast.makeText(MainActivity.this, "World install failed: " + failText, Toast.LENGTH_LONG).show();
+                        else Toast.makeText(MainActivity.this, "World installed", Toast.LENGTH_SHORT).show();
+                    });
+                });
+            }
+            public void onError(String error) {
+                handler.post(() -> failQuickInstall(projectId, "Install failed: " + error));
+            }
+        };
+        downloader.downloadMod(file, getCacheDir(), null, "", "", callback);
+    }
+
     /**
      * Deletes one file by name from a subfolder of the active instance, handling both SAF
      * and legacy-file instances. Used to remove the version a browse-row update replaces.
@@ -786,7 +833,11 @@ public class MainActivity extends AppCompatActivity {
                 androidx.documentfile.provider.DocumentFile dir =
                         androidx.documentfile.provider.DocumentFile.fromTreeUri(this, instanceUri);
                 if (dir == null) return;
-                androidx.documentfile.provider.DocumentFile sub = dir.findFile(subFolder);
+                androidx.documentfile.provider.DocumentFile sub = dir;
+                for (String segment : subFolder.split("/")) {
+                    if (sub == null) break;
+                    sub = sub.findFile(segment);
+                }
                 if (sub == null) return;
                 androidx.documentfile.provider.DocumentFile target = sub.findFile(fileName);
                 if (target == null) target = sub.findFile(fileName + ".disabled");
@@ -890,6 +941,89 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
         });
+    }
+
+    /** Copy+delete fallback when a SAF provider won't rename a document in place. */
+    private void renameSafInstalled(Object mod, androidx.documentfile.provider.DocumentFile df, String oldName, String newName) {
+        sBgExecutor.execute(() -> {
+            boolean ok = false;
+            try {
+                Uri instanceUri = prefs.getInstanceUri();
+                androidx.documentfile.provider.DocumentFile dir = instanceUri != null
+                        ? androidx.documentfile.provider.DocumentFile.fromTreeUri(this, instanceUri) : null;
+                String folder = "datapacks".equals(currentInstalledType) && currentWorld != null
+                        ? "saves/" + currentWorld + "/datapacks" : currentInstalledType;
+                if (dir != null) {
+                    for (String segment : folder.split("/")) {
+                        androidx.documentfile.provider.DocumentFile next = dir.findFile(segment);
+                        if (next == null) break;
+                        dir = next;
+                    }
+                }
+                androidx.documentfile.provider.DocumentFile created = dir != null ? dir.createFile("application/octet-stream", newName) : null;
+                if (created != null) {
+                    try (java.io.InputStream in = getContentResolver().openInputStream(df.getUri());
+                         java.io.OutputStream out = getContentResolver().openOutputStream(created.getUri())) {
+                        if (in != null && out != null) {
+                            WorldFileUtils.copy(in, out);
+                            ok = true;
+                        }
+                    }
+                    if (ok) df.delete();
+                }
+            } catch (Exception ignored) {}
+            final boolean success = ok;
+            handler.post(() -> {
+                if (success) {
+                    com.maxjubayeryt.modbundle.utils.ContentNameResolver.invalidate(oldName);
+                    refreshInstalled();
+                } else {
+                    Toast.makeText(MainActivity.this, "Couldn't rename this file on this storage", Toast.LENGTH_LONG).show();
+                    refreshInstalled(); // rebinds the switch back to the real state
+                }
+            });
+        });
+    }
+
+    /** World folder names of the active instance (file path or SAF), for the datapack picker. */
+    private java.util.List<String> listWorldNames() {
+        java.util.List<String> names = new ArrayList<>();
+        java.io.File gameDir = getLegacyInstanceDir();
+        if (gameDir != null) {
+            for (java.io.File w : WorldFileUtils.listWorlds(gameDir)) names.add(w.getName());
+            return names;
+        }
+        try {
+            Uri instanceUri = prefs.getInstanceUri();
+            androidx.documentfile.provider.DocumentFile saves = null;
+            if (instanceUri != null && "content".equals(instanceUri.getScheme())) {
+                androidx.documentfile.provider.DocumentFile root = androidx.documentfile.provider.DocumentFile.fromTreeUri(this, instanceUri);
+                saves = root != null ? root.findFile("saves") : null;
+            }
+            if (saves != null) {
+                for (androidx.documentfile.provider.DocumentFile d : saves.listFiles()) {
+                    if (d.isDirectory() && d.findFile("level.dat") != null && d.getName() != null) names.add(d.getName());
+                }
+            }
+        } catch (Exception ignored) {}
+        return names;
+    }
+
+    private void pickWorldForDatapack(Runnable onPicked, Runnable onCancelled) {
+        java.util.List<String> worlds = listWorldNames();
+        if (worlds.isEmpty()) {
+            Toast.makeText(this, "No worlds found — create or import a world first", Toast.LENGTH_LONG).show();
+            onCancelled.run();
+            return;
+        }
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle("Install datapack into which world?")
+                .setItems(worlds.toArray(new String[0]), (d, w) -> {
+                    quickDatapackWorld = worlds.get(w);
+                    onPicked.run();
+                })
+                .setNegativeButton("Cancel", (d, w) -> onCancelled.run())
+                .show();
     }
 
     private void openDetail(com.maxjubayeryt.modbundle.model.ModResult mod) {
@@ -1013,12 +1147,20 @@ public class MainActivity extends AppCompatActivity {
                 if (mod instanceof androidx.documentfile.provider.DocumentFile) {
                     androidx.documentfile.provider.DocumentFile df = (androidx.documentfile.provider.DocumentFile) mod;
                     String name = df.getName(); if (name == null) return;
-                    // DocumentFile.renameTo() updates this same object's underlying Uri in
-                    // place on success, so no list-entry swap is needed the way File needs
-                    // below — the row just needs telling to rebind.
-                    if (df.renameTo(name.endsWith(".disabled") ? name.replace(".disabled", "") : name + ".disabled")) {
+                    String newName = name.endsWith(".disabled") ? name.replace(".disabled", "") : name + ".disabled";
+                    boolean renamed = false;
+                    try {
+                        renamed = df.renameTo(newName);
+                    } catch (UnsupportedOperationException | RuntimeException ignored) {
+                        renamed = false; // SingleDocumentFile cannot rename in place
+                    }
+                    if (renamed) {
                         com.maxjubayeryt.modbundle.utils.ContentNameResolver.invalidate(name);
                         refreshSingleInstalledItem(mod, mod);
+                    } else {
+                        // Fallback for providers that refuse rename: copy to the new name
+                        // in the same folder, then delete the original (background thread).
+                        renameSafInstalled(mod, df, name, newName);
                     }
                 } else if (mod instanceof java.io.File) {
                     java.io.File f = (java.io.File) mod;
@@ -1078,6 +1220,9 @@ public class MainActivity extends AppCompatActivity {
             btnImportContent.setText("worlds".equals(currentInstalledType) ? "Import world" : "Import");
         }
         if (btnDatapacksBack != null) btnDatapacksBack.setVisibility("datapacks".equals(currentInstalledType) ? View.VISIBLE : View.GONE);
+        if (installedRecycler != null) installedRecycler.scrollToPosition(0);
+        if (worldsRecycler != null) worldsRecycler.scrollToPosition(0);
+        if (screenshotsRecycler != null) screenshotsRecycler.scrollToPosition(0);
         if ("installed".equals(currentTab)) showManagePreview();
     }
 
@@ -1793,6 +1938,12 @@ public class MainActivity extends AppCompatActivity {
         final String requestedType = currentInstalledType;
         if ("worlds".equals(requestedType)) { refreshWorlds(); return; }
         if ("screenshots".equals(requestedType)) { refreshScreenshots(); return; }
+        // Coming back from Worlds/Screenshots: their panes must not stay visible
+        // under/beside the file list (weight siblings in the same column).
+        if (worldsRecycler != null) worldsRecycler.setVisibility(View.GONE);
+        if (screenshotsRecycler != null) screenshotsRecycler.setVisibility(View.GONE);
+        if (emptyWorlds != null) emptyWorlds.setVisibility(View.GONE);
+        if (emptyScreenshots != null) emptyScreenshots.setVisibility(View.GONE);
         final String listFolder = "datapacks".equals(requestedType) && currentWorld != null
                 ? "saves/" + currentWorld + "/datapacks" : requestedType;
         // Only show the loading placeholder for a genuinely empty first load. For a quick
@@ -2558,8 +2709,8 @@ public class MainActivity extends AppCompatActivity {
         spSource.setSelection(useCurseForge ? 1 : 0);
         if (!curseForgeAvailable) spSource.setEnabled(false);
 
-        String[] contentTypes = {"Mods", "Resource Packs", "Shaders"};
-        String[] contentTypeValues = {"mod", "resourcepack", "shader"};
+        String[] contentTypes = {"Mods", "Resource Packs", "Shaders", "Datapacks", "Worlds"};
+        String[] contentTypeValues = {"mod", "resourcepack", "shader", "datapack", "world"};
         ArrayAdapter<String> typeAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, contentTypes);
         typeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spContentType.setAdapter(typeAdapter);
@@ -2601,6 +2752,14 @@ public class MainActivity extends AppCompatActivity {
                 .setPositiveButton("Apply", (d, w) -> {
                     if (curseForgeAvailable) useCurseForge = spSource.getSelectedItemPosition() == 1;
                     currentProjectType = contentTypeValues[spContentType.getSelectedItemPosition()];
+                    if ("world".equals(currentProjectType)) {
+                        // Modrinth has no world project type; worlds live on CurseForge.
+                        if (curseForgeAvailable) {
+                            useCurseForge = true;
+                        } else {
+                            Toast.makeText(MainActivity.this, "Worlds need CurseForge (no API key configured)", Toast.LENGTH_LONG).show();
+                        }
+                    }
                     Object loaderSel = spLoader.getSelectedItem();
                     currentLoader = loaderSel != null ? loaderSel.toString() : "Any";
                     Object versionSel = spVersion.getSelectedItem();

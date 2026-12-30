@@ -137,11 +137,17 @@ public class ModDownloader {
     }
 
     private DocumentFile getOrCreateSubFolder(Uri instanceUri, String folderName) {
-        DocumentFile instanceDir = DocumentFile.fromTreeUri(context, instanceUri);
-        if (instanceDir == null || !instanceDir.exists()) return null;
-        DocumentFile sub = instanceDir.findFile(folderName);
-        if (sub == null || !sub.isDirectory()) sub = instanceDir.createDirectory(folderName);
-        return sub;
+        DocumentFile dir = DocumentFile.fromTreeUri(context, instanceUri);
+        if (dir == null || !dir.exists()) return null;
+        // Nested paths ("saves/<world>/datapacks") walk one segment at a time.
+        for (String segment : folderName.split("/")) {
+            if (segment.isEmpty()) continue;
+            DocumentFile sub = dir.findFile(segment);
+            if (sub == null || !sub.isDirectory()) sub = dir.createDirectory(segment);
+            if (sub == null) return null;
+            dir = sub;
+        }
+        return dir;
     }
 
     private void downloadFileSaf(String url, String fileName, DocumentFile dir, DownloadCallback callback) throws Exception {
