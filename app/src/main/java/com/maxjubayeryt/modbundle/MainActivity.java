@@ -103,7 +103,6 @@ public class MainActivity extends AppCompatActivity {
     private View taskPill;
     private TextView taskPillLabel, taskPillCount;
     private String updateCheckToken;
-    private final TaskTracker.Listener taskPillListener = () -> handler.post(this::updateTaskPill);
     private String currentInstalledType = "mods";
     private android.widget.Button btnCheckUpdates;
     private android.widget.Button btnUpdateAll;
@@ -118,6 +117,7 @@ public class MainActivity extends AppCompatActivity {
     private com.maxjubayeryt.modbundle.utils.InstalledIndex installedIndex;
     private PrefManager prefs;
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private final TaskTracker.Listener taskPillListener = () -> handler.post(this::updateTaskPill);
     // Bounded pool for installed-list I/O and update checks — used instead of raw
     // `new Thread()` per call so opening the Installed tab, disabling a mod, and
     // "Check Updates" don't spawn dozens of threads at once (the thread-creation
@@ -1167,7 +1167,7 @@ public class MainActivity extends AppCompatActivity {
                     boolean renamed = false;
                     try {
                         renamed = df.renameTo(newName);
-                    } catch (UnsupportedOperationException | RuntimeException ignored) {
+                    } catch (RuntimeException ignored) { // includes UnsupportedOperationException
                         renamed = false; // SingleDocumentFile cannot rename in place
                     }
                     if (renamed) {
