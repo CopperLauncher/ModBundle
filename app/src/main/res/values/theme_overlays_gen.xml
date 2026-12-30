@@ -1,0 +1,2368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ThemeOverlay.App.Hue0" parent="">
+        <item name="colorPrimary">@color/hue0_primary</item>
+        <item name="colorOnPrimary">@color/hue0_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue0_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue0_on_primary_container</item>
+        <item name="colorSecondary">@color/hue0_secondary</item>
+        <item name="colorOnSecondary">@color/hue0_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue0_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue0_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue0_tertiary</item>
+        <item name="colorOnTertiary">@color/hue0_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue0_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue0_on_tertiary_container</item>
+        <item name="colorError">@color/hue0_error</item>
+        <item name="colorOnError">@color/hue0_on_error</item>
+        <item name="colorErrorContainer">@color/hue0_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue0_on_error_container</item>
+        <item name="android:colorBackground">@color/hue0_background</item>
+        <item name="colorOnBackground">@color/hue0_on_background</item>
+        <item name="colorSurface">@color/hue0_surface</item>
+        <item name="colorOnSurface">@color/hue0_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue0_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue0_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue0_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue0_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue0_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue0_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue0_surface_container_highest</item>
+        <item name="colorOutline">@color/hue0_outline</item>
+        <item name="colorOutlineVariant">@color/hue0_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue0Lm2" parent="">
+        <item name="colorPrimary">@color/hue0_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue0_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue0_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue0_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue0Lm1" parent="">
+        <item name="colorPrimary">@color/hue0_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue0_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue0_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue0_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue0Lp1" parent="">
+        <item name="colorPrimary">@color/hue0_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue0_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue0_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue0_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue0Lp2" parent="">
+        <item name="colorPrimary">@color/hue0_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue0_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue0_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue0_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue10" parent="">
+        <item name="colorPrimary">@color/hue10_primary</item>
+        <item name="colorOnPrimary">@color/hue10_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue10_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue10_on_primary_container</item>
+        <item name="colorSecondary">@color/hue10_secondary</item>
+        <item name="colorOnSecondary">@color/hue10_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue10_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue10_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue10_tertiary</item>
+        <item name="colorOnTertiary">@color/hue10_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue10_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue10_on_tertiary_container</item>
+        <item name="colorError">@color/hue10_error</item>
+        <item name="colorOnError">@color/hue10_on_error</item>
+        <item name="colorErrorContainer">@color/hue10_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue10_on_error_container</item>
+        <item name="android:colorBackground">@color/hue10_background</item>
+        <item name="colorOnBackground">@color/hue10_on_background</item>
+        <item name="colorSurface">@color/hue10_surface</item>
+        <item name="colorOnSurface">@color/hue10_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue10_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue10_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue10_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue10_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue10_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue10_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue10_surface_container_highest</item>
+        <item name="colorOutline">@color/hue10_outline</item>
+        <item name="colorOutlineVariant">@color/hue10_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue10Lm2" parent="">
+        <item name="colorPrimary">@color/hue10_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue10_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue10_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue10_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue10Lm1" parent="">
+        <item name="colorPrimary">@color/hue10_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue10_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue10_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue10_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue10Lp1" parent="">
+        <item name="colorPrimary">@color/hue10_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue10_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue10_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue10_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue10Lp2" parent="">
+        <item name="colorPrimary">@color/hue10_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue10_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue10_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue10_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue20" parent="">
+        <item name="colorPrimary">@color/hue20_primary</item>
+        <item name="colorOnPrimary">@color/hue20_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue20_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue20_on_primary_container</item>
+        <item name="colorSecondary">@color/hue20_secondary</item>
+        <item name="colorOnSecondary">@color/hue20_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue20_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue20_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue20_tertiary</item>
+        <item name="colorOnTertiary">@color/hue20_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue20_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue20_on_tertiary_container</item>
+        <item name="colorError">@color/hue20_error</item>
+        <item name="colorOnError">@color/hue20_on_error</item>
+        <item name="colorErrorContainer">@color/hue20_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue20_on_error_container</item>
+        <item name="android:colorBackground">@color/hue20_background</item>
+        <item name="colorOnBackground">@color/hue20_on_background</item>
+        <item name="colorSurface">@color/hue20_surface</item>
+        <item name="colorOnSurface">@color/hue20_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue20_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue20_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue20_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue20_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue20_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue20_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue20_surface_container_highest</item>
+        <item name="colorOutline">@color/hue20_outline</item>
+        <item name="colorOutlineVariant">@color/hue20_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue20Lm2" parent="">
+        <item name="colorPrimary">@color/hue20_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue20_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue20_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue20_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue20Lm1" parent="">
+        <item name="colorPrimary">@color/hue20_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue20_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue20_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue20_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue20Lp1" parent="">
+        <item name="colorPrimary">@color/hue20_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue20_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue20_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue20_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue20Lp2" parent="">
+        <item name="colorPrimary">@color/hue20_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue20_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue20_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue20_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue30" parent="">
+        <item name="colorPrimary">@color/hue30_primary</item>
+        <item name="colorOnPrimary">@color/hue30_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue30_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue30_on_primary_container</item>
+        <item name="colorSecondary">@color/hue30_secondary</item>
+        <item name="colorOnSecondary">@color/hue30_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue30_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue30_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue30_tertiary</item>
+        <item name="colorOnTertiary">@color/hue30_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue30_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue30_on_tertiary_container</item>
+        <item name="colorError">@color/hue30_error</item>
+        <item name="colorOnError">@color/hue30_on_error</item>
+        <item name="colorErrorContainer">@color/hue30_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue30_on_error_container</item>
+        <item name="android:colorBackground">@color/hue30_background</item>
+        <item name="colorOnBackground">@color/hue30_on_background</item>
+        <item name="colorSurface">@color/hue30_surface</item>
+        <item name="colorOnSurface">@color/hue30_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue30_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue30_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue30_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue30_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue30_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue30_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue30_surface_container_highest</item>
+        <item name="colorOutline">@color/hue30_outline</item>
+        <item name="colorOutlineVariant">@color/hue30_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue30Lm2" parent="">
+        <item name="colorPrimary">@color/hue30_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue30_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue30_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue30_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue30Lm1" parent="">
+        <item name="colorPrimary">@color/hue30_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue30_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue30_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue30_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue30Lp1" parent="">
+        <item name="colorPrimary">@color/hue30_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue30_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue30_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue30_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue30Lp2" parent="">
+        <item name="colorPrimary">@color/hue30_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue30_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue30_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue30_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue40" parent="">
+        <item name="colorPrimary">@color/hue40_primary</item>
+        <item name="colorOnPrimary">@color/hue40_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue40_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue40_on_primary_container</item>
+        <item name="colorSecondary">@color/hue40_secondary</item>
+        <item name="colorOnSecondary">@color/hue40_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue40_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue40_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue40_tertiary</item>
+        <item name="colorOnTertiary">@color/hue40_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue40_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue40_on_tertiary_container</item>
+        <item name="colorError">@color/hue40_error</item>
+        <item name="colorOnError">@color/hue40_on_error</item>
+        <item name="colorErrorContainer">@color/hue40_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue40_on_error_container</item>
+        <item name="android:colorBackground">@color/hue40_background</item>
+        <item name="colorOnBackground">@color/hue40_on_background</item>
+        <item name="colorSurface">@color/hue40_surface</item>
+        <item name="colorOnSurface">@color/hue40_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue40_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue40_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue40_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue40_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue40_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue40_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue40_surface_container_highest</item>
+        <item name="colorOutline">@color/hue40_outline</item>
+        <item name="colorOutlineVariant">@color/hue40_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue40Lm2" parent="">
+        <item name="colorPrimary">@color/hue40_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue40_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue40_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue40_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue40Lm1" parent="">
+        <item name="colorPrimary">@color/hue40_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue40_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue40_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue40_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue40Lp1" parent="">
+        <item name="colorPrimary">@color/hue40_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue40_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue40_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue40_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue40Lp2" parent="">
+        <item name="colorPrimary">@color/hue40_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue40_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue40_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue40_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue50" parent="">
+        <item name="colorPrimary">@color/hue50_primary</item>
+        <item name="colorOnPrimary">@color/hue50_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue50_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue50_on_primary_container</item>
+        <item name="colorSecondary">@color/hue50_secondary</item>
+        <item name="colorOnSecondary">@color/hue50_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue50_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue50_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue50_tertiary</item>
+        <item name="colorOnTertiary">@color/hue50_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue50_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue50_on_tertiary_container</item>
+        <item name="colorError">@color/hue50_error</item>
+        <item name="colorOnError">@color/hue50_on_error</item>
+        <item name="colorErrorContainer">@color/hue50_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue50_on_error_container</item>
+        <item name="android:colorBackground">@color/hue50_background</item>
+        <item name="colorOnBackground">@color/hue50_on_background</item>
+        <item name="colorSurface">@color/hue50_surface</item>
+        <item name="colorOnSurface">@color/hue50_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue50_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue50_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue50_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue50_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue50_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue50_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue50_surface_container_highest</item>
+        <item name="colorOutline">@color/hue50_outline</item>
+        <item name="colorOutlineVariant">@color/hue50_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue50Lm2" parent="">
+        <item name="colorPrimary">@color/hue50_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue50_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue50_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue50_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue50Lm1" parent="">
+        <item name="colorPrimary">@color/hue50_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue50_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue50_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue50_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue50Lp1" parent="">
+        <item name="colorPrimary">@color/hue50_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue50_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue50_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue50_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue50Lp2" parent="">
+        <item name="colorPrimary">@color/hue50_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue50_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue50_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue50_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue60" parent="">
+        <item name="colorPrimary">@color/hue60_primary</item>
+        <item name="colorOnPrimary">@color/hue60_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue60_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue60_on_primary_container</item>
+        <item name="colorSecondary">@color/hue60_secondary</item>
+        <item name="colorOnSecondary">@color/hue60_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue60_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue60_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue60_tertiary</item>
+        <item name="colorOnTertiary">@color/hue60_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue60_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue60_on_tertiary_container</item>
+        <item name="colorError">@color/hue60_error</item>
+        <item name="colorOnError">@color/hue60_on_error</item>
+        <item name="colorErrorContainer">@color/hue60_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue60_on_error_container</item>
+        <item name="android:colorBackground">@color/hue60_background</item>
+        <item name="colorOnBackground">@color/hue60_on_background</item>
+        <item name="colorSurface">@color/hue60_surface</item>
+        <item name="colorOnSurface">@color/hue60_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue60_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue60_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue60_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue60_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue60_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue60_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue60_surface_container_highest</item>
+        <item name="colorOutline">@color/hue60_outline</item>
+        <item name="colorOutlineVariant">@color/hue60_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue60Lm2" parent="">
+        <item name="colorPrimary">@color/hue60_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue60_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue60_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue60_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue60Lm1" parent="">
+        <item name="colorPrimary">@color/hue60_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue60_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue60_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue60_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue60Lp1" parent="">
+        <item name="colorPrimary">@color/hue60_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue60_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue60_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue60_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue60Lp2" parent="">
+        <item name="colorPrimary">@color/hue60_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue60_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue60_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue60_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue70" parent="">
+        <item name="colorPrimary">@color/hue70_primary</item>
+        <item name="colorOnPrimary">@color/hue70_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue70_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue70_on_primary_container</item>
+        <item name="colorSecondary">@color/hue70_secondary</item>
+        <item name="colorOnSecondary">@color/hue70_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue70_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue70_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue70_tertiary</item>
+        <item name="colorOnTertiary">@color/hue70_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue70_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue70_on_tertiary_container</item>
+        <item name="colorError">@color/hue70_error</item>
+        <item name="colorOnError">@color/hue70_on_error</item>
+        <item name="colorErrorContainer">@color/hue70_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue70_on_error_container</item>
+        <item name="android:colorBackground">@color/hue70_background</item>
+        <item name="colorOnBackground">@color/hue70_on_background</item>
+        <item name="colorSurface">@color/hue70_surface</item>
+        <item name="colorOnSurface">@color/hue70_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue70_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue70_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue70_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue70_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue70_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue70_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue70_surface_container_highest</item>
+        <item name="colorOutline">@color/hue70_outline</item>
+        <item name="colorOutlineVariant">@color/hue70_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue70Lm2" parent="">
+        <item name="colorPrimary">@color/hue70_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue70_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue70_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue70_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue70Lm1" parent="">
+        <item name="colorPrimary">@color/hue70_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue70_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue70_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue70_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue70Lp1" parent="">
+        <item name="colorPrimary">@color/hue70_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue70_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue70_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue70_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue70Lp2" parent="">
+        <item name="colorPrimary">@color/hue70_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue70_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue70_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue70_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue80" parent="">
+        <item name="colorPrimary">@color/hue80_primary</item>
+        <item name="colorOnPrimary">@color/hue80_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue80_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue80_on_primary_container</item>
+        <item name="colorSecondary">@color/hue80_secondary</item>
+        <item name="colorOnSecondary">@color/hue80_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue80_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue80_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue80_tertiary</item>
+        <item name="colorOnTertiary">@color/hue80_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue80_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue80_on_tertiary_container</item>
+        <item name="colorError">@color/hue80_error</item>
+        <item name="colorOnError">@color/hue80_on_error</item>
+        <item name="colorErrorContainer">@color/hue80_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue80_on_error_container</item>
+        <item name="android:colorBackground">@color/hue80_background</item>
+        <item name="colorOnBackground">@color/hue80_on_background</item>
+        <item name="colorSurface">@color/hue80_surface</item>
+        <item name="colorOnSurface">@color/hue80_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue80_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue80_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue80_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue80_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue80_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue80_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue80_surface_container_highest</item>
+        <item name="colorOutline">@color/hue80_outline</item>
+        <item name="colorOutlineVariant">@color/hue80_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue80Lm2" parent="">
+        <item name="colorPrimary">@color/hue80_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue80_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue80_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue80_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue80Lm1" parent="">
+        <item name="colorPrimary">@color/hue80_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue80_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue80_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue80_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue80Lp1" parent="">
+        <item name="colorPrimary">@color/hue80_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue80_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue80_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue80_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue80Lp2" parent="">
+        <item name="colorPrimary">@color/hue80_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue80_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue80_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue80_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue90" parent="">
+        <item name="colorPrimary">@color/hue90_primary</item>
+        <item name="colorOnPrimary">@color/hue90_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue90_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue90_on_primary_container</item>
+        <item name="colorSecondary">@color/hue90_secondary</item>
+        <item name="colorOnSecondary">@color/hue90_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue90_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue90_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue90_tertiary</item>
+        <item name="colorOnTertiary">@color/hue90_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue90_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue90_on_tertiary_container</item>
+        <item name="colorError">@color/hue90_error</item>
+        <item name="colorOnError">@color/hue90_on_error</item>
+        <item name="colorErrorContainer">@color/hue90_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue90_on_error_container</item>
+        <item name="android:colorBackground">@color/hue90_background</item>
+        <item name="colorOnBackground">@color/hue90_on_background</item>
+        <item name="colorSurface">@color/hue90_surface</item>
+        <item name="colorOnSurface">@color/hue90_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue90_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue90_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue90_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue90_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue90_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue90_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue90_surface_container_highest</item>
+        <item name="colorOutline">@color/hue90_outline</item>
+        <item name="colorOutlineVariant">@color/hue90_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue90Lm2" parent="">
+        <item name="colorPrimary">@color/hue90_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue90_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue90_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue90_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue90Lm1" parent="">
+        <item name="colorPrimary">@color/hue90_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue90_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue90_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue90_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue90Lp1" parent="">
+        <item name="colorPrimary">@color/hue90_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue90_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue90_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue90_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue90Lp2" parent="">
+        <item name="colorPrimary">@color/hue90_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue90_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue90_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue90_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue100" parent="">
+        <item name="colorPrimary">@color/hue100_primary</item>
+        <item name="colorOnPrimary">@color/hue100_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue100_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue100_on_primary_container</item>
+        <item name="colorSecondary">@color/hue100_secondary</item>
+        <item name="colorOnSecondary">@color/hue100_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue100_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue100_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue100_tertiary</item>
+        <item name="colorOnTertiary">@color/hue100_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue100_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue100_on_tertiary_container</item>
+        <item name="colorError">@color/hue100_error</item>
+        <item name="colorOnError">@color/hue100_on_error</item>
+        <item name="colorErrorContainer">@color/hue100_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue100_on_error_container</item>
+        <item name="android:colorBackground">@color/hue100_background</item>
+        <item name="colorOnBackground">@color/hue100_on_background</item>
+        <item name="colorSurface">@color/hue100_surface</item>
+        <item name="colorOnSurface">@color/hue100_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue100_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue100_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue100_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue100_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue100_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue100_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue100_surface_container_highest</item>
+        <item name="colorOutline">@color/hue100_outline</item>
+        <item name="colorOutlineVariant">@color/hue100_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue100Lm2" parent="">
+        <item name="colorPrimary">@color/hue100_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue100_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue100_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue100_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue100Lm1" parent="">
+        <item name="colorPrimary">@color/hue100_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue100_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue100_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue100_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue100Lp1" parent="">
+        <item name="colorPrimary">@color/hue100_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue100_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue100_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue100_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue100Lp2" parent="">
+        <item name="colorPrimary">@color/hue100_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue100_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue100_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue100_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue110" parent="">
+        <item name="colorPrimary">@color/hue110_primary</item>
+        <item name="colorOnPrimary">@color/hue110_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue110_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue110_on_primary_container</item>
+        <item name="colorSecondary">@color/hue110_secondary</item>
+        <item name="colorOnSecondary">@color/hue110_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue110_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue110_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue110_tertiary</item>
+        <item name="colorOnTertiary">@color/hue110_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue110_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue110_on_tertiary_container</item>
+        <item name="colorError">@color/hue110_error</item>
+        <item name="colorOnError">@color/hue110_on_error</item>
+        <item name="colorErrorContainer">@color/hue110_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue110_on_error_container</item>
+        <item name="android:colorBackground">@color/hue110_background</item>
+        <item name="colorOnBackground">@color/hue110_on_background</item>
+        <item name="colorSurface">@color/hue110_surface</item>
+        <item name="colorOnSurface">@color/hue110_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue110_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue110_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue110_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue110_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue110_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue110_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue110_surface_container_highest</item>
+        <item name="colorOutline">@color/hue110_outline</item>
+        <item name="colorOutlineVariant">@color/hue110_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue110Lm2" parent="">
+        <item name="colorPrimary">@color/hue110_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue110_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue110_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue110_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue110Lm1" parent="">
+        <item name="colorPrimary">@color/hue110_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue110_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue110_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue110_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue110Lp1" parent="">
+        <item name="colorPrimary">@color/hue110_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue110_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue110_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue110_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue110Lp2" parent="">
+        <item name="colorPrimary">@color/hue110_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue110_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue110_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue110_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue120" parent="">
+        <item name="colorPrimary">@color/hue120_primary</item>
+        <item name="colorOnPrimary">@color/hue120_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue120_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue120_on_primary_container</item>
+        <item name="colorSecondary">@color/hue120_secondary</item>
+        <item name="colorOnSecondary">@color/hue120_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue120_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue120_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue120_tertiary</item>
+        <item name="colorOnTertiary">@color/hue120_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue120_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue120_on_tertiary_container</item>
+        <item name="colorError">@color/hue120_error</item>
+        <item name="colorOnError">@color/hue120_on_error</item>
+        <item name="colorErrorContainer">@color/hue120_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue120_on_error_container</item>
+        <item name="android:colorBackground">@color/hue120_background</item>
+        <item name="colorOnBackground">@color/hue120_on_background</item>
+        <item name="colorSurface">@color/hue120_surface</item>
+        <item name="colorOnSurface">@color/hue120_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue120_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue120_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue120_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue120_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue120_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue120_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue120_surface_container_highest</item>
+        <item name="colorOutline">@color/hue120_outline</item>
+        <item name="colorOutlineVariant">@color/hue120_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue120Lm2" parent="">
+        <item name="colorPrimary">@color/hue120_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue120_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue120_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue120_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue120Lm1" parent="">
+        <item name="colorPrimary">@color/hue120_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue120_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue120_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue120_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue120Lp1" parent="">
+        <item name="colorPrimary">@color/hue120_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue120_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue120_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue120_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue120Lp2" parent="">
+        <item name="colorPrimary">@color/hue120_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue120_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue120_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue120_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue130" parent="">
+        <item name="colorPrimary">@color/hue130_primary</item>
+        <item name="colorOnPrimary">@color/hue130_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue130_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue130_on_primary_container</item>
+        <item name="colorSecondary">@color/hue130_secondary</item>
+        <item name="colorOnSecondary">@color/hue130_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue130_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue130_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue130_tertiary</item>
+        <item name="colorOnTertiary">@color/hue130_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue130_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue130_on_tertiary_container</item>
+        <item name="colorError">@color/hue130_error</item>
+        <item name="colorOnError">@color/hue130_on_error</item>
+        <item name="colorErrorContainer">@color/hue130_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue130_on_error_container</item>
+        <item name="android:colorBackground">@color/hue130_background</item>
+        <item name="colorOnBackground">@color/hue130_on_background</item>
+        <item name="colorSurface">@color/hue130_surface</item>
+        <item name="colorOnSurface">@color/hue130_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue130_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue130_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue130_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue130_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue130_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue130_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue130_surface_container_highest</item>
+        <item name="colorOutline">@color/hue130_outline</item>
+        <item name="colorOutlineVariant">@color/hue130_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue130Lm2" parent="">
+        <item name="colorPrimary">@color/hue130_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue130_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue130_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue130_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue130Lm1" parent="">
+        <item name="colorPrimary">@color/hue130_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue130_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue130_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue130_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue130Lp1" parent="">
+        <item name="colorPrimary">@color/hue130_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue130_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue130_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue130_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue130Lp2" parent="">
+        <item name="colorPrimary">@color/hue130_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue130_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue130_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue130_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue140" parent="">
+        <item name="colorPrimary">@color/hue140_primary</item>
+        <item name="colorOnPrimary">@color/hue140_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue140_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue140_on_primary_container</item>
+        <item name="colorSecondary">@color/hue140_secondary</item>
+        <item name="colorOnSecondary">@color/hue140_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue140_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue140_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue140_tertiary</item>
+        <item name="colorOnTertiary">@color/hue140_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue140_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue140_on_tertiary_container</item>
+        <item name="colorError">@color/hue140_error</item>
+        <item name="colorOnError">@color/hue140_on_error</item>
+        <item name="colorErrorContainer">@color/hue140_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue140_on_error_container</item>
+        <item name="android:colorBackground">@color/hue140_background</item>
+        <item name="colorOnBackground">@color/hue140_on_background</item>
+        <item name="colorSurface">@color/hue140_surface</item>
+        <item name="colorOnSurface">@color/hue140_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue140_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue140_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue140_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue140_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue140_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue140_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue140_surface_container_highest</item>
+        <item name="colorOutline">@color/hue140_outline</item>
+        <item name="colorOutlineVariant">@color/hue140_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue140Lm2" parent="">
+        <item name="colorPrimary">@color/hue140_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue140_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue140_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue140_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue140Lm1" parent="">
+        <item name="colorPrimary">@color/hue140_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue140_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue140_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue140_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue140Lp1" parent="">
+        <item name="colorPrimary">@color/hue140_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue140_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue140_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue140_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue140Lp2" parent="">
+        <item name="colorPrimary">@color/hue140_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue140_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue140_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue140_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue150" parent="">
+        <item name="colorPrimary">@color/hue150_primary</item>
+        <item name="colorOnPrimary">@color/hue150_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue150_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue150_on_primary_container</item>
+        <item name="colorSecondary">@color/hue150_secondary</item>
+        <item name="colorOnSecondary">@color/hue150_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue150_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue150_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue150_tertiary</item>
+        <item name="colorOnTertiary">@color/hue150_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue150_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue150_on_tertiary_container</item>
+        <item name="colorError">@color/hue150_error</item>
+        <item name="colorOnError">@color/hue150_on_error</item>
+        <item name="colorErrorContainer">@color/hue150_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue150_on_error_container</item>
+        <item name="android:colorBackground">@color/hue150_background</item>
+        <item name="colorOnBackground">@color/hue150_on_background</item>
+        <item name="colorSurface">@color/hue150_surface</item>
+        <item name="colorOnSurface">@color/hue150_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue150_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue150_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue150_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue150_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue150_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue150_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue150_surface_container_highest</item>
+        <item name="colorOutline">@color/hue150_outline</item>
+        <item name="colorOutlineVariant">@color/hue150_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue150Lm2" parent="">
+        <item name="colorPrimary">@color/hue150_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue150_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue150_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue150_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue150Lm1" parent="">
+        <item name="colorPrimary">@color/hue150_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue150_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue150_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue150_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue150Lp1" parent="">
+        <item name="colorPrimary">@color/hue150_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue150_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue150_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue150_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue150Lp2" parent="">
+        <item name="colorPrimary">@color/hue150_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue150_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue150_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue150_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue160" parent="">
+        <item name="colorPrimary">@color/hue160_primary</item>
+        <item name="colorOnPrimary">@color/hue160_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue160_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue160_on_primary_container</item>
+        <item name="colorSecondary">@color/hue160_secondary</item>
+        <item name="colorOnSecondary">@color/hue160_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue160_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue160_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue160_tertiary</item>
+        <item name="colorOnTertiary">@color/hue160_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue160_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue160_on_tertiary_container</item>
+        <item name="colorError">@color/hue160_error</item>
+        <item name="colorOnError">@color/hue160_on_error</item>
+        <item name="colorErrorContainer">@color/hue160_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue160_on_error_container</item>
+        <item name="android:colorBackground">@color/hue160_background</item>
+        <item name="colorOnBackground">@color/hue160_on_background</item>
+        <item name="colorSurface">@color/hue160_surface</item>
+        <item name="colorOnSurface">@color/hue160_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue160_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue160_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue160_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue160_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue160_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue160_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue160_surface_container_highest</item>
+        <item name="colorOutline">@color/hue160_outline</item>
+        <item name="colorOutlineVariant">@color/hue160_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue160Lm2" parent="">
+        <item name="colorPrimary">@color/hue160_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue160_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue160_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue160_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue160Lm1" parent="">
+        <item name="colorPrimary">@color/hue160_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue160_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue160_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue160_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue160Lp1" parent="">
+        <item name="colorPrimary">@color/hue160_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue160_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue160_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue160_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue160Lp2" parent="">
+        <item name="colorPrimary">@color/hue160_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue160_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue160_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue160_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue170" parent="">
+        <item name="colorPrimary">@color/hue170_primary</item>
+        <item name="colorOnPrimary">@color/hue170_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue170_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue170_on_primary_container</item>
+        <item name="colorSecondary">@color/hue170_secondary</item>
+        <item name="colorOnSecondary">@color/hue170_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue170_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue170_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue170_tertiary</item>
+        <item name="colorOnTertiary">@color/hue170_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue170_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue170_on_tertiary_container</item>
+        <item name="colorError">@color/hue170_error</item>
+        <item name="colorOnError">@color/hue170_on_error</item>
+        <item name="colorErrorContainer">@color/hue170_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue170_on_error_container</item>
+        <item name="android:colorBackground">@color/hue170_background</item>
+        <item name="colorOnBackground">@color/hue170_on_background</item>
+        <item name="colorSurface">@color/hue170_surface</item>
+        <item name="colorOnSurface">@color/hue170_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue170_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue170_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue170_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue170_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue170_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue170_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue170_surface_container_highest</item>
+        <item name="colorOutline">@color/hue170_outline</item>
+        <item name="colorOutlineVariant">@color/hue170_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue170Lm2" parent="">
+        <item name="colorPrimary">@color/hue170_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue170_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue170_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue170_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue170Lm1" parent="">
+        <item name="colorPrimary">@color/hue170_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue170_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue170_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue170_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue170Lp1" parent="">
+        <item name="colorPrimary">@color/hue170_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue170_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue170_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue170_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue170Lp2" parent="">
+        <item name="colorPrimary">@color/hue170_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue170_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue170_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue170_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue180" parent="">
+        <item name="colorPrimary">@color/hue180_primary</item>
+        <item name="colorOnPrimary">@color/hue180_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue180_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue180_on_primary_container</item>
+        <item name="colorSecondary">@color/hue180_secondary</item>
+        <item name="colorOnSecondary">@color/hue180_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue180_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue180_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue180_tertiary</item>
+        <item name="colorOnTertiary">@color/hue180_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue180_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue180_on_tertiary_container</item>
+        <item name="colorError">@color/hue180_error</item>
+        <item name="colorOnError">@color/hue180_on_error</item>
+        <item name="colorErrorContainer">@color/hue180_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue180_on_error_container</item>
+        <item name="android:colorBackground">@color/hue180_background</item>
+        <item name="colorOnBackground">@color/hue180_on_background</item>
+        <item name="colorSurface">@color/hue180_surface</item>
+        <item name="colorOnSurface">@color/hue180_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue180_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue180_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue180_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue180_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue180_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue180_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue180_surface_container_highest</item>
+        <item name="colorOutline">@color/hue180_outline</item>
+        <item name="colorOutlineVariant">@color/hue180_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue180Lm2" parent="">
+        <item name="colorPrimary">@color/hue180_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue180_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue180_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue180_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue180Lm1" parent="">
+        <item name="colorPrimary">@color/hue180_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue180_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue180_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue180_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue180Lp1" parent="">
+        <item name="colorPrimary">@color/hue180_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue180_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue180_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue180_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue180Lp2" parent="">
+        <item name="colorPrimary">@color/hue180_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue180_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue180_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue180_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue190" parent="">
+        <item name="colorPrimary">@color/hue190_primary</item>
+        <item name="colorOnPrimary">@color/hue190_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue190_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue190_on_primary_container</item>
+        <item name="colorSecondary">@color/hue190_secondary</item>
+        <item name="colorOnSecondary">@color/hue190_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue190_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue190_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue190_tertiary</item>
+        <item name="colorOnTertiary">@color/hue190_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue190_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue190_on_tertiary_container</item>
+        <item name="colorError">@color/hue190_error</item>
+        <item name="colorOnError">@color/hue190_on_error</item>
+        <item name="colorErrorContainer">@color/hue190_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue190_on_error_container</item>
+        <item name="android:colorBackground">@color/hue190_background</item>
+        <item name="colorOnBackground">@color/hue190_on_background</item>
+        <item name="colorSurface">@color/hue190_surface</item>
+        <item name="colorOnSurface">@color/hue190_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue190_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue190_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue190_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue190_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue190_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue190_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue190_surface_container_highest</item>
+        <item name="colorOutline">@color/hue190_outline</item>
+        <item name="colorOutlineVariant">@color/hue190_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue190Lm2" parent="">
+        <item name="colorPrimary">@color/hue190_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue190_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue190_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue190_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue190Lm1" parent="">
+        <item name="colorPrimary">@color/hue190_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue190_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue190_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue190_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue190Lp1" parent="">
+        <item name="colorPrimary">@color/hue190_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue190_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue190_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue190_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue190Lp2" parent="">
+        <item name="colorPrimary">@color/hue190_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue190_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue190_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue190_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue200" parent="">
+        <item name="colorPrimary">@color/hue200_primary</item>
+        <item name="colorOnPrimary">@color/hue200_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue200_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue200_on_primary_container</item>
+        <item name="colorSecondary">@color/hue200_secondary</item>
+        <item name="colorOnSecondary">@color/hue200_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue200_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue200_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue200_tertiary</item>
+        <item name="colorOnTertiary">@color/hue200_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue200_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue200_on_tertiary_container</item>
+        <item name="colorError">@color/hue200_error</item>
+        <item name="colorOnError">@color/hue200_on_error</item>
+        <item name="colorErrorContainer">@color/hue200_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue200_on_error_container</item>
+        <item name="android:colorBackground">@color/hue200_background</item>
+        <item name="colorOnBackground">@color/hue200_on_background</item>
+        <item name="colorSurface">@color/hue200_surface</item>
+        <item name="colorOnSurface">@color/hue200_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue200_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue200_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue200_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue200_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue200_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue200_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue200_surface_container_highest</item>
+        <item name="colorOutline">@color/hue200_outline</item>
+        <item name="colorOutlineVariant">@color/hue200_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue200Lm2" parent="">
+        <item name="colorPrimary">@color/hue200_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue200_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue200_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue200_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue200Lm1" parent="">
+        <item name="colorPrimary">@color/hue200_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue200_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue200_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue200_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue200Lp1" parent="">
+        <item name="colorPrimary">@color/hue200_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue200_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue200_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue200_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue200Lp2" parent="">
+        <item name="colorPrimary">@color/hue200_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue200_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue200_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue200_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue210" parent="">
+        <item name="colorPrimary">@color/hue210_primary</item>
+        <item name="colorOnPrimary">@color/hue210_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue210_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue210_on_primary_container</item>
+        <item name="colorSecondary">@color/hue210_secondary</item>
+        <item name="colorOnSecondary">@color/hue210_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue210_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue210_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue210_tertiary</item>
+        <item name="colorOnTertiary">@color/hue210_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue210_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue210_on_tertiary_container</item>
+        <item name="colorError">@color/hue210_error</item>
+        <item name="colorOnError">@color/hue210_on_error</item>
+        <item name="colorErrorContainer">@color/hue210_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue210_on_error_container</item>
+        <item name="android:colorBackground">@color/hue210_background</item>
+        <item name="colorOnBackground">@color/hue210_on_background</item>
+        <item name="colorSurface">@color/hue210_surface</item>
+        <item name="colorOnSurface">@color/hue210_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue210_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue210_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue210_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue210_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue210_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue210_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue210_surface_container_highest</item>
+        <item name="colorOutline">@color/hue210_outline</item>
+        <item name="colorOutlineVariant">@color/hue210_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue210Lm2" parent="">
+        <item name="colorPrimary">@color/hue210_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue210_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue210_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue210_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue210Lm1" parent="">
+        <item name="colorPrimary">@color/hue210_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue210_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue210_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue210_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue210Lp1" parent="">
+        <item name="colorPrimary">@color/hue210_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue210_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue210_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue210_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue210Lp2" parent="">
+        <item name="colorPrimary">@color/hue210_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue210_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue210_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue210_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue220" parent="">
+        <item name="colorPrimary">@color/hue220_primary</item>
+        <item name="colorOnPrimary">@color/hue220_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue220_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue220_on_primary_container</item>
+        <item name="colorSecondary">@color/hue220_secondary</item>
+        <item name="colorOnSecondary">@color/hue220_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue220_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue220_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue220_tertiary</item>
+        <item name="colorOnTertiary">@color/hue220_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue220_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue220_on_tertiary_container</item>
+        <item name="colorError">@color/hue220_error</item>
+        <item name="colorOnError">@color/hue220_on_error</item>
+        <item name="colorErrorContainer">@color/hue220_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue220_on_error_container</item>
+        <item name="android:colorBackground">@color/hue220_background</item>
+        <item name="colorOnBackground">@color/hue220_on_background</item>
+        <item name="colorSurface">@color/hue220_surface</item>
+        <item name="colorOnSurface">@color/hue220_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue220_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue220_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue220_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue220_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue220_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue220_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue220_surface_container_highest</item>
+        <item name="colorOutline">@color/hue220_outline</item>
+        <item name="colorOutlineVariant">@color/hue220_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue220Lm2" parent="">
+        <item name="colorPrimary">@color/hue220_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue220_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue220_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue220_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue220Lm1" parent="">
+        <item name="colorPrimary">@color/hue220_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue220_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue220_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue220_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue220Lp1" parent="">
+        <item name="colorPrimary">@color/hue220_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue220_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue220_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue220_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue220Lp2" parent="">
+        <item name="colorPrimary">@color/hue220_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue220_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue220_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue220_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue230" parent="">
+        <item name="colorPrimary">@color/hue230_primary</item>
+        <item name="colorOnPrimary">@color/hue230_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue230_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue230_on_primary_container</item>
+        <item name="colorSecondary">@color/hue230_secondary</item>
+        <item name="colorOnSecondary">@color/hue230_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue230_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue230_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue230_tertiary</item>
+        <item name="colorOnTertiary">@color/hue230_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue230_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue230_on_tertiary_container</item>
+        <item name="colorError">@color/hue230_error</item>
+        <item name="colorOnError">@color/hue230_on_error</item>
+        <item name="colorErrorContainer">@color/hue230_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue230_on_error_container</item>
+        <item name="android:colorBackground">@color/hue230_background</item>
+        <item name="colorOnBackground">@color/hue230_on_background</item>
+        <item name="colorSurface">@color/hue230_surface</item>
+        <item name="colorOnSurface">@color/hue230_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue230_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue230_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue230_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue230_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue230_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue230_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue230_surface_container_highest</item>
+        <item name="colorOutline">@color/hue230_outline</item>
+        <item name="colorOutlineVariant">@color/hue230_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue230Lm2" parent="">
+        <item name="colorPrimary">@color/hue230_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue230_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue230_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue230_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue230Lm1" parent="">
+        <item name="colorPrimary">@color/hue230_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue230_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue230_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue230_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue230Lp1" parent="">
+        <item name="colorPrimary">@color/hue230_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue230_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue230_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue230_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue230Lp2" parent="">
+        <item name="colorPrimary">@color/hue230_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue230_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue230_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue230_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue240" parent="">
+        <item name="colorPrimary">@color/hue240_primary</item>
+        <item name="colorOnPrimary">@color/hue240_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue240_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue240_on_primary_container</item>
+        <item name="colorSecondary">@color/hue240_secondary</item>
+        <item name="colorOnSecondary">@color/hue240_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue240_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue240_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue240_tertiary</item>
+        <item name="colorOnTertiary">@color/hue240_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue240_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue240_on_tertiary_container</item>
+        <item name="colorError">@color/hue240_error</item>
+        <item name="colorOnError">@color/hue240_on_error</item>
+        <item name="colorErrorContainer">@color/hue240_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue240_on_error_container</item>
+        <item name="android:colorBackground">@color/hue240_background</item>
+        <item name="colorOnBackground">@color/hue240_on_background</item>
+        <item name="colorSurface">@color/hue240_surface</item>
+        <item name="colorOnSurface">@color/hue240_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue240_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue240_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue240_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue240_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue240_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue240_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue240_surface_container_highest</item>
+        <item name="colorOutline">@color/hue240_outline</item>
+        <item name="colorOutlineVariant">@color/hue240_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue240Lm2" parent="">
+        <item name="colorPrimary">@color/hue240_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue240_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue240_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue240_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue240Lm1" parent="">
+        <item name="colorPrimary">@color/hue240_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue240_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue240_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue240_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue240Lp1" parent="">
+        <item name="colorPrimary">@color/hue240_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue240_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue240_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue240_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue240Lp2" parent="">
+        <item name="colorPrimary">@color/hue240_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue240_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue240_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue240_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue250" parent="">
+        <item name="colorPrimary">@color/hue250_primary</item>
+        <item name="colorOnPrimary">@color/hue250_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue250_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue250_on_primary_container</item>
+        <item name="colorSecondary">@color/hue250_secondary</item>
+        <item name="colorOnSecondary">@color/hue250_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue250_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue250_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue250_tertiary</item>
+        <item name="colorOnTertiary">@color/hue250_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue250_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue250_on_tertiary_container</item>
+        <item name="colorError">@color/hue250_error</item>
+        <item name="colorOnError">@color/hue250_on_error</item>
+        <item name="colorErrorContainer">@color/hue250_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue250_on_error_container</item>
+        <item name="android:colorBackground">@color/hue250_background</item>
+        <item name="colorOnBackground">@color/hue250_on_background</item>
+        <item name="colorSurface">@color/hue250_surface</item>
+        <item name="colorOnSurface">@color/hue250_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue250_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue250_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue250_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue250_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue250_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue250_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue250_surface_container_highest</item>
+        <item name="colorOutline">@color/hue250_outline</item>
+        <item name="colorOutlineVariant">@color/hue250_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue250Lm2" parent="">
+        <item name="colorPrimary">@color/hue250_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue250_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue250_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue250_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue250Lm1" parent="">
+        <item name="colorPrimary">@color/hue250_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue250_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue250_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue250_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue250Lp1" parent="">
+        <item name="colorPrimary">@color/hue250_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue250_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue250_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue250_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue250Lp2" parent="">
+        <item name="colorPrimary">@color/hue250_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue250_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue250_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue250_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue260" parent="">
+        <item name="colorPrimary">@color/hue260_primary</item>
+        <item name="colorOnPrimary">@color/hue260_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue260_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue260_on_primary_container</item>
+        <item name="colorSecondary">@color/hue260_secondary</item>
+        <item name="colorOnSecondary">@color/hue260_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue260_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue260_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue260_tertiary</item>
+        <item name="colorOnTertiary">@color/hue260_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue260_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue260_on_tertiary_container</item>
+        <item name="colorError">@color/hue260_error</item>
+        <item name="colorOnError">@color/hue260_on_error</item>
+        <item name="colorErrorContainer">@color/hue260_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue260_on_error_container</item>
+        <item name="android:colorBackground">@color/hue260_background</item>
+        <item name="colorOnBackground">@color/hue260_on_background</item>
+        <item name="colorSurface">@color/hue260_surface</item>
+        <item name="colorOnSurface">@color/hue260_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue260_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue260_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue260_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue260_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue260_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue260_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue260_surface_container_highest</item>
+        <item name="colorOutline">@color/hue260_outline</item>
+        <item name="colorOutlineVariant">@color/hue260_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue260Lm2" parent="">
+        <item name="colorPrimary">@color/hue260_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue260_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue260_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue260_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue260Lm1" parent="">
+        <item name="colorPrimary">@color/hue260_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue260_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue260_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue260_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue260Lp1" parent="">
+        <item name="colorPrimary">@color/hue260_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue260_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue260_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue260_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue260Lp2" parent="">
+        <item name="colorPrimary">@color/hue260_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue260_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue260_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue260_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue270" parent="">
+        <item name="colorPrimary">@color/hue270_primary</item>
+        <item name="colorOnPrimary">@color/hue270_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue270_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue270_on_primary_container</item>
+        <item name="colorSecondary">@color/hue270_secondary</item>
+        <item name="colorOnSecondary">@color/hue270_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue270_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue270_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue270_tertiary</item>
+        <item name="colorOnTertiary">@color/hue270_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue270_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue270_on_tertiary_container</item>
+        <item name="colorError">@color/hue270_error</item>
+        <item name="colorOnError">@color/hue270_on_error</item>
+        <item name="colorErrorContainer">@color/hue270_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue270_on_error_container</item>
+        <item name="android:colorBackground">@color/hue270_background</item>
+        <item name="colorOnBackground">@color/hue270_on_background</item>
+        <item name="colorSurface">@color/hue270_surface</item>
+        <item name="colorOnSurface">@color/hue270_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue270_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue270_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue270_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue270_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue270_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue270_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue270_surface_container_highest</item>
+        <item name="colorOutline">@color/hue270_outline</item>
+        <item name="colorOutlineVariant">@color/hue270_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue270Lm2" parent="">
+        <item name="colorPrimary">@color/hue270_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue270_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue270_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue270_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue270Lm1" parent="">
+        <item name="colorPrimary">@color/hue270_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue270_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue270_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue270_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue270Lp1" parent="">
+        <item name="colorPrimary">@color/hue270_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue270_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue270_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue270_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue270Lp2" parent="">
+        <item name="colorPrimary">@color/hue270_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue270_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue270_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue270_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue280" parent="">
+        <item name="colorPrimary">@color/hue280_primary</item>
+        <item name="colorOnPrimary">@color/hue280_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue280_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue280_on_primary_container</item>
+        <item name="colorSecondary">@color/hue280_secondary</item>
+        <item name="colorOnSecondary">@color/hue280_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue280_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue280_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue280_tertiary</item>
+        <item name="colorOnTertiary">@color/hue280_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue280_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue280_on_tertiary_container</item>
+        <item name="colorError">@color/hue280_error</item>
+        <item name="colorOnError">@color/hue280_on_error</item>
+        <item name="colorErrorContainer">@color/hue280_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue280_on_error_container</item>
+        <item name="android:colorBackground">@color/hue280_background</item>
+        <item name="colorOnBackground">@color/hue280_on_background</item>
+        <item name="colorSurface">@color/hue280_surface</item>
+        <item name="colorOnSurface">@color/hue280_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue280_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue280_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue280_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue280_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue280_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue280_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue280_surface_container_highest</item>
+        <item name="colorOutline">@color/hue280_outline</item>
+        <item name="colorOutlineVariant">@color/hue280_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue280Lm2" parent="">
+        <item name="colorPrimary">@color/hue280_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue280_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue280_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue280_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue280Lm1" parent="">
+        <item name="colorPrimary">@color/hue280_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue280_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue280_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue280_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue280Lp1" parent="">
+        <item name="colorPrimary">@color/hue280_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue280_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue280_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue280_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue280Lp2" parent="">
+        <item name="colorPrimary">@color/hue280_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue280_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue280_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue280_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue290" parent="">
+        <item name="colorPrimary">@color/hue290_primary</item>
+        <item name="colorOnPrimary">@color/hue290_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue290_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue290_on_primary_container</item>
+        <item name="colorSecondary">@color/hue290_secondary</item>
+        <item name="colorOnSecondary">@color/hue290_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue290_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue290_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue290_tertiary</item>
+        <item name="colorOnTertiary">@color/hue290_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue290_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue290_on_tertiary_container</item>
+        <item name="colorError">@color/hue290_error</item>
+        <item name="colorOnError">@color/hue290_on_error</item>
+        <item name="colorErrorContainer">@color/hue290_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue290_on_error_container</item>
+        <item name="android:colorBackground">@color/hue290_background</item>
+        <item name="colorOnBackground">@color/hue290_on_background</item>
+        <item name="colorSurface">@color/hue290_surface</item>
+        <item name="colorOnSurface">@color/hue290_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue290_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue290_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue290_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue290_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue290_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue290_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue290_surface_container_highest</item>
+        <item name="colorOutline">@color/hue290_outline</item>
+        <item name="colorOutlineVariant">@color/hue290_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue290Lm2" parent="">
+        <item name="colorPrimary">@color/hue290_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue290_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue290_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue290_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue290Lm1" parent="">
+        <item name="colorPrimary">@color/hue290_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue290_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue290_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue290_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue290Lp1" parent="">
+        <item name="colorPrimary">@color/hue290_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue290_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue290_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue290_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue290Lp2" parent="">
+        <item name="colorPrimary">@color/hue290_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue290_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue290_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue290_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue300" parent="">
+        <item name="colorPrimary">@color/hue300_primary</item>
+        <item name="colorOnPrimary">@color/hue300_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue300_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue300_on_primary_container</item>
+        <item name="colorSecondary">@color/hue300_secondary</item>
+        <item name="colorOnSecondary">@color/hue300_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue300_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue300_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue300_tertiary</item>
+        <item name="colorOnTertiary">@color/hue300_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue300_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue300_on_tertiary_container</item>
+        <item name="colorError">@color/hue300_error</item>
+        <item name="colorOnError">@color/hue300_on_error</item>
+        <item name="colorErrorContainer">@color/hue300_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue300_on_error_container</item>
+        <item name="android:colorBackground">@color/hue300_background</item>
+        <item name="colorOnBackground">@color/hue300_on_background</item>
+        <item name="colorSurface">@color/hue300_surface</item>
+        <item name="colorOnSurface">@color/hue300_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue300_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue300_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue300_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue300_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue300_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue300_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue300_surface_container_highest</item>
+        <item name="colorOutline">@color/hue300_outline</item>
+        <item name="colorOutlineVariant">@color/hue300_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue300Lm2" parent="">
+        <item name="colorPrimary">@color/hue300_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue300_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue300_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue300_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue300Lm1" parent="">
+        <item name="colorPrimary">@color/hue300_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue300_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue300_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue300_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue300Lp1" parent="">
+        <item name="colorPrimary">@color/hue300_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue300_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue300_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue300_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue300Lp2" parent="">
+        <item name="colorPrimary">@color/hue300_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue300_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue300_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue300_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue310" parent="">
+        <item name="colorPrimary">@color/hue310_primary</item>
+        <item name="colorOnPrimary">@color/hue310_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue310_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue310_on_primary_container</item>
+        <item name="colorSecondary">@color/hue310_secondary</item>
+        <item name="colorOnSecondary">@color/hue310_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue310_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue310_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue310_tertiary</item>
+        <item name="colorOnTertiary">@color/hue310_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue310_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue310_on_tertiary_container</item>
+        <item name="colorError">@color/hue310_error</item>
+        <item name="colorOnError">@color/hue310_on_error</item>
+        <item name="colorErrorContainer">@color/hue310_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue310_on_error_container</item>
+        <item name="android:colorBackground">@color/hue310_background</item>
+        <item name="colorOnBackground">@color/hue310_on_background</item>
+        <item name="colorSurface">@color/hue310_surface</item>
+        <item name="colorOnSurface">@color/hue310_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue310_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue310_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue310_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue310_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue310_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue310_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue310_surface_container_highest</item>
+        <item name="colorOutline">@color/hue310_outline</item>
+        <item name="colorOutlineVariant">@color/hue310_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue310Lm2" parent="">
+        <item name="colorPrimary">@color/hue310_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue310_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue310_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue310_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue310Lm1" parent="">
+        <item name="colorPrimary">@color/hue310_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue310_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue310_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue310_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue310Lp1" parent="">
+        <item name="colorPrimary">@color/hue310_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue310_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue310_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue310_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue310Lp2" parent="">
+        <item name="colorPrimary">@color/hue310_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue310_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue310_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue310_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue320" parent="">
+        <item name="colorPrimary">@color/hue320_primary</item>
+        <item name="colorOnPrimary">@color/hue320_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue320_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue320_on_primary_container</item>
+        <item name="colorSecondary">@color/hue320_secondary</item>
+        <item name="colorOnSecondary">@color/hue320_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue320_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue320_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue320_tertiary</item>
+        <item name="colorOnTertiary">@color/hue320_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue320_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue320_on_tertiary_container</item>
+        <item name="colorError">@color/hue320_error</item>
+        <item name="colorOnError">@color/hue320_on_error</item>
+        <item name="colorErrorContainer">@color/hue320_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue320_on_error_container</item>
+        <item name="android:colorBackground">@color/hue320_background</item>
+        <item name="colorOnBackground">@color/hue320_on_background</item>
+        <item name="colorSurface">@color/hue320_surface</item>
+        <item name="colorOnSurface">@color/hue320_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue320_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue320_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue320_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue320_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue320_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue320_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue320_surface_container_highest</item>
+        <item name="colorOutline">@color/hue320_outline</item>
+        <item name="colorOutlineVariant">@color/hue320_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue320Lm2" parent="">
+        <item name="colorPrimary">@color/hue320_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue320_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue320_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue320_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue320Lm1" parent="">
+        <item name="colorPrimary">@color/hue320_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue320_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue320_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue320_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue320Lp1" parent="">
+        <item name="colorPrimary">@color/hue320_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue320_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue320_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue320_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue320Lp2" parent="">
+        <item name="colorPrimary">@color/hue320_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue320_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue320_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue320_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue330" parent="">
+        <item name="colorPrimary">@color/hue330_primary</item>
+        <item name="colorOnPrimary">@color/hue330_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue330_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue330_on_primary_container</item>
+        <item name="colorSecondary">@color/hue330_secondary</item>
+        <item name="colorOnSecondary">@color/hue330_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue330_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue330_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue330_tertiary</item>
+        <item name="colorOnTertiary">@color/hue330_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue330_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue330_on_tertiary_container</item>
+        <item name="colorError">@color/hue330_error</item>
+        <item name="colorOnError">@color/hue330_on_error</item>
+        <item name="colorErrorContainer">@color/hue330_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue330_on_error_container</item>
+        <item name="android:colorBackground">@color/hue330_background</item>
+        <item name="colorOnBackground">@color/hue330_on_background</item>
+        <item name="colorSurface">@color/hue330_surface</item>
+        <item name="colorOnSurface">@color/hue330_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue330_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue330_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue330_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue330_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue330_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue330_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue330_surface_container_highest</item>
+        <item name="colorOutline">@color/hue330_outline</item>
+        <item name="colorOutlineVariant">@color/hue330_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue330Lm2" parent="">
+        <item name="colorPrimary">@color/hue330_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue330_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue330_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue330_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue330Lm1" parent="">
+        <item name="colorPrimary">@color/hue330_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue330_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue330_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue330_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue330Lp1" parent="">
+        <item name="colorPrimary">@color/hue330_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue330_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue330_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue330_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue330Lp2" parent="">
+        <item name="colorPrimary">@color/hue330_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue330_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue330_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue330_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue340" parent="">
+        <item name="colorPrimary">@color/hue340_primary</item>
+        <item name="colorOnPrimary">@color/hue340_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue340_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue340_on_primary_container</item>
+        <item name="colorSecondary">@color/hue340_secondary</item>
+        <item name="colorOnSecondary">@color/hue340_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue340_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue340_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue340_tertiary</item>
+        <item name="colorOnTertiary">@color/hue340_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue340_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue340_on_tertiary_container</item>
+        <item name="colorError">@color/hue340_error</item>
+        <item name="colorOnError">@color/hue340_on_error</item>
+        <item name="colorErrorContainer">@color/hue340_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue340_on_error_container</item>
+        <item name="android:colorBackground">@color/hue340_background</item>
+        <item name="colorOnBackground">@color/hue340_on_background</item>
+        <item name="colorSurface">@color/hue340_surface</item>
+        <item name="colorOnSurface">@color/hue340_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue340_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue340_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue340_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue340_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue340_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue340_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue340_surface_container_highest</item>
+        <item name="colorOutline">@color/hue340_outline</item>
+        <item name="colorOutlineVariant">@color/hue340_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue340Lm2" parent="">
+        <item name="colorPrimary">@color/hue340_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue340_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue340_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue340_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue340Lm1" parent="">
+        <item name="colorPrimary">@color/hue340_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue340_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue340_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue340_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue340Lp1" parent="">
+        <item name="colorPrimary">@color/hue340_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue340_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue340_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue340_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue340Lp2" parent="">
+        <item name="colorPrimary">@color/hue340_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue340_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue340_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue340_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue350" parent="">
+        <item name="colorPrimary">@color/hue350_primary</item>
+        <item name="colorOnPrimary">@color/hue350_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue350_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue350_on_primary_container</item>
+        <item name="colorSecondary">@color/hue350_secondary</item>
+        <item name="colorOnSecondary">@color/hue350_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/hue350_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/hue350_on_secondary_container</item>
+        <item name="colorTertiary">@color/hue350_tertiary</item>
+        <item name="colorOnTertiary">@color/hue350_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/hue350_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/hue350_on_tertiary_container</item>
+        <item name="colorError">@color/hue350_error</item>
+        <item name="colorOnError">@color/hue350_on_error</item>
+        <item name="colorErrorContainer">@color/hue350_error_container</item>
+        <item name="colorOnErrorContainer">@color/hue350_on_error_container</item>
+        <item name="android:colorBackground">@color/hue350_background</item>
+        <item name="colorOnBackground">@color/hue350_on_background</item>
+        <item name="colorSurface">@color/hue350_surface</item>
+        <item name="colorOnSurface">@color/hue350_on_surface</item>
+        <item name="colorSurfaceVariant">@color/hue350_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/hue350_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/hue350_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/hue350_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/hue350_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/hue350_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/hue350_surface_container_highest</item>
+        <item name="colorOutline">@color/hue350_outline</item>
+        <item name="colorOutlineVariant">@color/hue350_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue350Lm2" parent="">
+        <item name="colorPrimary">@color/hue350_lm2_primary</item>
+        <item name="colorOnPrimary">@color/hue350_lm2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue350_lm2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue350_lm2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue350Lm1" parent="">
+        <item name="colorPrimary">@color/hue350_lm1_primary</item>
+        <item name="colorOnPrimary">@color/hue350_lm1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue350_lm1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue350_lm1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue350Lp1" parent="">
+        <item name="colorPrimary">@color/hue350_lp1_primary</item>
+        <item name="colorOnPrimary">@color/hue350_lp1_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue350_lp1_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue350_lp1_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Hue350Lp2" parent="">
+        <item name="colorPrimary">@color/hue350_lp2_primary</item>
+        <item name="colorOnPrimary">@color/hue350_lp2_on_primary</item>
+        <item name="colorPrimaryContainer">@color/hue350_lp2_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/hue350_lp2_on_primary_container</item>
+    </style>
+    <style name="ThemeOverlay.App.Preset_crimson" parent="">
+        <item name="colorPrimary">@color/preset_crimson_primary</item>
+        <item name="colorOnPrimary">@color/preset_crimson_on_primary</item>
+        <item name="colorPrimaryContainer">@color/preset_crimson_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/preset_crimson_on_primary_container</item>
+        <item name="colorSecondary">@color/preset_crimson_secondary</item>
+        <item name="colorOnSecondary">@color/preset_crimson_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/preset_crimson_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/preset_crimson_on_secondary_container</item>
+        <item name="colorTertiary">@color/preset_crimson_tertiary</item>
+        <item name="colorOnTertiary">@color/preset_crimson_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/preset_crimson_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/preset_crimson_on_tertiary_container</item>
+        <item name="colorError">@color/preset_crimson_error</item>
+        <item name="colorOnError">@color/preset_crimson_on_error</item>
+        <item name="colorErrorContainer">@color/preset_crimson_error_container</item>
+        <item name="colorOnErrorContainer">@color/preset_crimson_on_error_container</item>
+        <item name="android:colorBackground">@color/preset_crimson_background</item>
+        <item name="colorOnBackground">@color/preset_crimson_on_background</item>
+        <item name="colorSurface">@color/preset_crimson_surface</item>
+        <item name="colorOnSurface">@color/preset_crimson_on_surface</item>
+        <item name="colorSurfaceVariant">@color/preset_crimson_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/preset_crimson_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/preset_crimson_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/preset_crimson_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/preset_crimson_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/preset_crimson_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/preset_crimson_surface_container_highest</item>
+        <item name="colorOutline">@color/preset_crimson_outline</item>
+        <item name="colorOutlineVariant">@color/preset_crimson_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Preset_sunset" parent="">
+        <item name="colorPrimary">@color/preset_sunset_primary</item>
+        <item name="colorOnPrimary">@color/preset_sunset_on_primary</item>
+        <item name="colorPrimaryContainer">@color/preset_sunset_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/preset_sunset_on_primary_container</item>
+        <item name="colorSecondary">@color/preset_sunset_secondary</item>
+        <item name="colorOnSecondary">@color/preset_sunset_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/preset_sunset_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/preset_sunset_on_secondary_container</item>
+        <item name="colorTertiary">@color/preset_sunset_tertiary</item>
+        <item name="colorOnTertiary">@color/preset_sunset_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/preset_sunset_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/preset_sunset_on_tertiary_container</item>
+        <item name="colorError">@color/preset_sunset_error</item>
+        <item name="colorOnError">@color/preset_sunset_on_error</item>
+        <item name="colorErrorContainer">@color/preset_sunset_error_container</item>
+        <item name="colorOnErrorContainer">@color/preset_sunset_on_error_container</item>
+        <item name="android:colorBackground">@color/preset_sunset_background</item>
+        <item name="colorOnBackground">@color/preset_sunset_on_background</item>
+        <item name="colorSurface">@color/preset_sunset_surface</item>
+        <item name="colorOnSurface">@color/preset_sunset_on_surface</item>
+        <item name="colorSurfaceVariant">@color/preset_sunset_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/preset_sunset_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/preset_sunset_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/preset_sunset_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/preset_sunset_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/preset_sunset_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/preset_sunset_surface_container_highest</item>
+        <item name="colorOutline">@color/preset_sunset_outline</item>
+        <item name="colorOutlineVariant">@color/preset_sunset_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Preset_gold" parent="">
+        <item name="colorPrimary">@color/preset_gold_primary</item>
+        <item name="colorOnPrimary">@color/preset_gold_on_primary</item>
+        <item name="colorPrimaryContainer">@color/preset_gold_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/preset_gold_on_primary_container</item>
+        <item name="colorSecondary">@color/preset_gold_secondary</item>
+        <item name="colorOnSecondary">@color/preset_gold_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/preset_gold_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/preset_gold_on_secondary_container</item>
+        <item name="colorTertiary">@color/preset_gold_tertiary</item>
+        <item name="colorOnTertiary">@color/preset_gold_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/preset_gold_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/preset_gold_on_tertiary_container</item>
+        <item name="colorError">@color/preset_gold_error</item>
+        <item name="colorOnError">@color/preset_gold_on_error</item>
+        <item name="colorErrorContainer">@color/preset_gold_error_container</item>
+        <item name="colorOnErrorContainer">@color/preset_gold_on_error_container</item>
+        <item name="android:colorBackground">@color/preset_gold_background</item>
+        <item name="colorOnBackground">@color/preset_gold_on_background</item>
+        <item name="colorSurface">@color/preset_gold_surface</item>
+        <item name="colorOnSurface">@color/preset_gold_on_surface</item>
+        <item name="colorSurfaceVariant">@color/preset_gold_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/preset_gold_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/preset_gold_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/preset_gold_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/preset_gold_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/preset_gold_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/preset_gold_surface_container_highest</item>
+        <item name="colorOutline">@color/preset_gold_outline</item>
+        <item name="colorOutlineVariant">@color/preset_gold_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Preset_forest" parent="">
+        <item name="colorPrimary">@color/preset_forest_primary</item>
+        <item name="colorOnPrimary">@color/preset_forest_on_primary</item>
+        <item name="colorPrimaryContainer">@color/preset_forest_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/preset_forest_on_primary_container</item>
+        <item name="colorSecondary">@color/preset_forest_secondary</item>
+        <item name="colorOnSecondary">@color/preset_forest_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/preset_forest_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/preset_forest_on_secondary_container</item>
+        <item name="colorTertiary">@color/preset_forest_tertiary</item>
+        <item name="colorOnTertiary">@color/preset_forest_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/preset_forest_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/preset_forest_on_tertiary_container</item>
+        <item name="colorError">@color/preset_forest_error</item>
+        <item name="colorOnError">@color/preset_forest_on_error</item>
+        <item name="colorErrorContainer">@color/preset_forest_error_container</item>
+        <item name="colorOnErrorContainer">@color/preset_forest_on_error_container</item>
+        <item name="android:colorBackground">@color/preset_forest_background</item>
+        <item name="colorOnBackground">@color/preset_forest_on_background</item>
+        <item name="colorSurface">@color/preset_forest_surface</item>
+        <item name="colorOnSurface">@color/preset_forest_on_surface</item>
+        <item name="colorSurfaceVariant">@color/preset_forest_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/preset_forest_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/preset_forest_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/preset_forest_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/preset_forest_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/preset_forest_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/preset_forest_surface_container_highest</item>
+        <item name="colorOutline">@color/preset_forest_outline</item>
+        <item name="colorOutlineVariant">@color/preset_forest_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Preset_mint" parent="">
+        <item name="colorPrimary">@color/preset_mint_primary</item>
+        <item name="colorOnPrimary">@color/preset_mint_on_primary</item>
+        <item name="colorPrimaryContainer">@color/preset_mint_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/preset_mint_on_primary_container</item>
+        <item name="colorSecondary">@color/preset_mint_secondary</item>
+        <item name="colorOnSecondary">@color/preset_mint_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/preset_mint_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/preset_mint_on_secondary_container</item>
+        <item name="colorTertiary">@color/preset_mint_tertiary</item>
+        <item name="colorOnTertiary">@color/preset_mint_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/preset_mint_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/preset_mint_on_tertiary_container</item>
+        <item name="colorError">@color/preset_mint_error</item>
+        <item name="colorOnError">@color/preset_mint_on_error</item>
+        <item name="colorErrorContainer">@color/preset_mint_error_container</item>
+        <item name="colorOnErrorContainer">@color/preset_mint_on_error_container</item>
+        <item name="android:colorBackground">@color/preset_mint_background</item>
+        <item name="colorOnBackground">@color/preset_mint_on_background</item>
+        <item name="colorSurface">@color/preset_mint_surface</item>
+        <item name="colorOnSurface">@color/preset_mint_on_surface</item>
+        <item name="colorSurfaceVariant">@color/preset_mint_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/preset_mint_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/preset_mint_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/preset_mint_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/preset_mint_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/preset_mint_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/preset_mint_surface_container_highest</item>
+        <item name="colorOutline">@color/preset_mint_outline</item>
+        <item name="colorOutlineVariant">@color/preset_mint_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Preset_ocean" parent="">
+        <item name="colorPrimary">@color/preset_ocean_primary</item>
+        <item name="colorOnPrimary">@color/preset_ocean_on_primary</item>
+        <item name="colorPrimaryContainer">@color/preset_ocean_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/preset_ocean_on_primary_container</item>
+        <item name="colorSecondary">@color/preset_ocean_secondary</item>
+        <item name="colorOnSecondary">@color/preset_ocean_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/preset_ocean_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/preset_ocean_on_secondary_container</item>
+        <item name="colorTertiary">@color/preset_ocean_tertiary</item>
+        <item name="colorOnTertiary">@color/preset_ocean_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/preset_ocean_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/preset_ocean_on_tertiary_container</item>
+        <item name="colorError">@color/preset_ocean_error</item>
+        <item name="colorOnError">@color/preset_ocean_on_error</item>
+        <item name="colorErrorContainer">@color/preset_ocean_error_container</item>
+        <item name="colorOnErrorContainer">@color/preset_ocean_on_error_container</item>
+        <item name="android:colorBackground">@color/preset_ocean_background</item>
+        <item name="colorOnBackground">@color/preset_ocean_on_background</item>
+        <item name="colorSurface">@color/preset_ocean_surface</item>
+        <item name="colorOnSurface">@color/preset_ocean_on_surface</item>
+        <item name="colorSurfaceVariant">@color/preset_ocean_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/preset_ocean_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/preset_ocean_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/preset_ocean_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/preset_ocean_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/preset_ocean_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/preset_ocean_surface_container_highest</item>
+        <item name="colorOutline">@color/preset_ocean_outline</item>
+        <item name="colorOutlineVariant">@color/preset_ocean_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Preset_midnight" parent="">
+        <item name="colorPrimary">@color/preset_midnight_primary</item>
+        <item name="colorOnPrimary">@color/preset_midnight_on_primary</item>
+        <item name="colorPrimaryContainer">@color/preset_midnight_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/preset_midnight_on_primary_container</item>
+        <item name="colorSecondary">@color/preset_midnight_secondary</item>
+        <item name="colorOnSecondary">@color/preset_midnight_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/preset_midnight_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/preset_midnight_on_secondary_container</item>
+        <item name="colorTertiary">@color/preset_midnight_tertiary</item>
+        <item name="colorOnTertiary">@color/preset_midnight_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/preset_midnight_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/preset_midnight_on_tertiary_container</item>
+        <item name="colorError">@color/preset_midnight_error</item>
+        <item name="colorOnError">@color/preset_midnight_on_error</item>
+        <item name="colorErrorContainer">@color/preset_midnight_error_container</item>
+        <item name="colorOnErrorContainer">@color/preset_midnight_on_error_container</item>
+        <item name="android:colorBackground">@color/preset_midnight_background</item>
+        <item name="colorOnBackground">@color/preset_midnight_on_background</item>
+        <item name="colorSurface">@color/preset_midnight_surface</item>
+        <item name="colorOnSurface">@color/preset_midnight_on_surface</item>
+        <item name="colorSurfaceVariant">@color/preset_midnight_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/preset_midnight_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/preset_midnight_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/preset_midnight_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/preset_midnight_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/preset_midnight_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/preset_midnight_surface_container_highest</item>
+        <item name="colorOutline">@color/preset_midnight_outline</item>
+        <item name="colorOutlineVariant">@color/preset_midnight_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Preset_lavender" parent="">
+        <item name="colorPrimary">@color/preset_lavender_primary</item>
+        <item name="colorOnPrimary">@color/preset_lavender_on_primary</item>
+        <item name="colorPrimaryContainer">@color/preset_lavender_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/preset_lavender_on_primary_container</item>
+        <item name="colorSecondary">@color/preset_lavender_secondary</item>
+        <item name="colorOnSecondary">@color/preset_lavender_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/preset_lavender_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/preset_lavender_on_secondary_container</item>
+        <item name="colorTertiary">@color/preset_lavender_tertiary</item>
+        <item name="colorOnTertiary">@color/preset_lavender_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/preset_lavender_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/preset_lavender_on_tertiary_container</item>
+        <item name="colorError">@color/preset_lavender_error</item>
+        <item name="colorOnError">@color/preset_lavender_on_error</item>
+        <item name="colorErrorContainer">@color/preset_lavender_error_container</item>
+        <item name="colorOnErrorContainer">@color/preset_lavender_on_error_container</item>
+        <item name="android:colorBackground">@color/preset_lavender_background</item>
+        <item name="colorOnBackground">@color/preset_lavender_on_background</item>
+        <item name="colorSurface">@color/preset_lavender_surface</item>
+        <item name="colorOnSurface">@color/preset_lavender_on_surface</item>
+        <item name="colorSurfaceVariant">@color/preset_lavender_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/preset_lavender_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/preset_lavender_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/preset_lavender_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/preset_lavender_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/preset_lavender_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/preset_lavender_surface_container_highest</item>
+        <item name="colorOutline">@color/preset_lavender_outline</item>
+        <item name="colorOutlineVariant">@color/preset_lavender_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Preset_rose" parent="">
+        <item name="colorPrimary">@color/preset_rose_primary</item>
+        <item name="colorOnPrimary">@color/preset_rose_on_primary</item>
+        <item name="colorPrimaryContainer">@color/preset_rose_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/preset_rose_on_primary_container</item>
+        <item name="colorSecondary">@color/preset_rose_secondary</item>
+        <item name="colorOnSecondary">@color/preset_rose_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/preset_rose_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/preset_rose_on_secondary_container</item>
+        <item name="colorTertiary">@color/preset_rose_tertiary</item>
+        <item name="colorOnTertiary">@color/preset_rose_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/preset_rose_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/preset_rose_on_tertiary_container</item>
+        <item name="colorError">@color/preset_rose_error</item>
+        <item name="colorOnError">@color/preset_rose_on_error</item>
+        <item name="colorErrorContainer">@color/preset_rose_error_container</item>
+        <item name="colorOnErrorContainer">@color/preset_rose_on_error_container</item>
+        <item name="android:colorBackground">@color/preset_rose_background</item>
+        <item name="colorOnBackground">@color/preset_rose_on_background</item>
+        <item name="colorSurface">@color/preset_rose_surface</item>
+        <item name="colorOnSurface">@color/preset_rose_on_surface</item>
+        <item name="colorSurfaceVariant">@color/preset_rose_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/preset_rose_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/preset_rose_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/preset_rose_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/preset_rose_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/preset_rose_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/preset_rose_surface_container_highest</item>
+        <item name="colorOutline">@color/preset_rose_outline</item>
+        <item name="colorOutlineVariant">@color/preset_rose_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Preset_copper" parent="">
+        <item name="colorPrimary">@color/preset_copper_primary</item>
+        <item name="colorOnPrimary">@color/preset_copper_on_primary</item>
+        <item name="colorPrimaryContainer">@color/preset_copper_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/preset_copper_on_primary_container</item>
+        <item name="colorSecondary">@color/preset_copper_secondary</item>
+        <item name="colorOnSecondary">@color/preset_copper_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/preset_copper_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/preset_copper_on_secondary_container</item>
+        <item name="colorTertiary">@color/preset_copper_tertiary</item>
+        <item name="colorOnTertiary">@color/preset_copper_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/preset_copper_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/preset_copper_on_tertiary_container</item>
+        <item name="colorError">@color/preset_copper_error</item>
+        <item name="colorOnError">@color/preset_copper_on_error</item>
+        <item name="colorErrorContainer">@color/preset_copper_error_container</item>
+        <item name="colorOnErrorContainer">@color/preset_copper_on_error_container</item>
+        <item name="android:colorBackground">@color/preset_copper_background</item>
+        <item name="colorOnBackground">@color/preset_copper_on_background</item>
+        <item name="colorSurface">@color/preset_copper_surface</item>
+        <item name="colorOnSurface">@color/preset_copper_on_surface</item>
+        <item name="colorSurfaceVariant">@color/preset_copper_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/preset_copper_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/preset_copper_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/preset_copper_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/preset_copper_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/preset_copper_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/preset_copper_surface_container_highest</item>
+        <item name="colorOutline">@color/preset_copper_outline</item>
+        <item name="colorOutlineVariant">@color/preset_copper_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Preset_amoled" parent="">
+        <item name="colorPrimary">@color/preset_amoled_primary</item>
+        <item name="colorOnPrimary">@color/preset_amoled_on_primary</item>
+        <item name="colorPrimaryContainer">@color/preset_amoled_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/preset_amoled_on_primary_container</item>
+        <item name="colorSecondary">@color/preset_amoled_secondary</item>
+        <item name="colorOnSecondary">@color/preset_amoled_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/preset_amoled_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/preset_amoled_on_secondary_container</item>
+        <item name="colorTertiary">@color/preset_amoled_tertiary</item>
+        <item name="colorOnTertiary">@color/preset_amoled_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/preset_amoled_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/preset_amoled_on_tertiary_container</item>
+        <item name="colorError">@color/preset_amoled_error</item>
+        <item name="colorOnError">@color/preset_amoled_on_error</item>
+        <item name="colorErrorContainer">@color/preset_amoled_error_container</item>
+        <item name="colorOnErrorContainer">@color/preset_amoled_on_error_container</item>
+        <item name="android:colorBackground">@color/preset_amoled_background</item>
+        <item name="colorOnBackground">@color/preset_amoled_on_background</item>
+        <item name="colorSurface">@color/preset_amoled_surface</item>
+        <item name="colorOnSurface">@color/preset_amoled_on_surface</item>
+        <item name="colorSurfaceVariant">@color/preset_amoled_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/preset_amoled_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/preset_amoled_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/preset_amoled_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/preset_amoled_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/preset_amoled_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/preset_amoled_surface_container_highest</item>
+        <item name="colorOutline">@color/preset_amoled_outline</item>
+        <item name="colorOutlineVariant">@color/preset_amoled_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Darkness1" parent="">
+        <item name="android:colorBackground">@color/darkness1_background</item>
+        <item name="colorSurface">@color/darkness1_surface</item>
+        <item name="colorSurfaceVariant">@color/darkness1_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/darkness1_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/darkness1_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/darkness1_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/darkness1_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/darkness1_surface_container_highest</item>
+        <item name="colorOutlineVariant">@color/darkness1_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Darkness2" parent="">
+        <item name="android:colorBackground">@color/darkness2_background</item>
+        <item name="colorSurface">@color/darkness2_surface</item>
+        <item name="colorSurfaceVariant">@color/darkness2_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/darkness2_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/darkness2_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/darkness2_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/darkness2_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/darkness2_surface_container_highest</item>
+        <item name="colorOutlineVariant">@color/darkness2_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Darkness3" parent="">
+        <item name="android:colorBackground">@color/darkness3_background</item>
+        <item name="colorSurface">@color/darkness3_surface</item>
+        <item name="colorSurfaceVariant">@color/darkness3_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/darkness3_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/darkness3_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/darkness3_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/darkness3_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/darkness3_surface_container_highest</item>
+        <item name="colorOutlineVariant">@color/darkness3_outline_variant</item>
+    </style>
+    <style name="ThemeOverlay.App.Darkness4" parent="">
+        <item name="android:colorBackground">@color/darkness4_background</item>
+        <item name="colorSurface">@color/darkness4_surface</item>
+        <item name="colorSurfaceVariant">@color/darkness4_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/darkness4_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/darkness4_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/darkness4_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/darkness4_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/darkness4_surface_container_highest</item>
+        <item name="colorOutlineVariant">@color/darkness4_outline_variant</item>
+    </style>
+</resources>

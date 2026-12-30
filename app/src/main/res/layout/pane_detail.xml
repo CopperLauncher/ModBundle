@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Right-hand detail pane for the two-pane landscape layout. The same views are
+     reused for a browse-result preview, an installed-content summary, a world
+     and a screenshot, with the two buttons relabelled per selection. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pane_detail"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/colorSurface"
+    android:padding="24dp">
+
+    <ImageView
+        android:id="@+id/pane_detail_icon"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:scaleType="centerCrop"
+        android:background="@drawable/bg_icon_placeholder"
+        android:contentDescription="Preview image"/>
+
+    <TextView
+        android:id="@+id/pane_detail_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Nothing selected"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp"
+        android:maxLines="3"
+        android:ellipsize="end"/>
+
+    <TextView
+        android:id="@+id/pane_detail_meta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="?attr/colorPrimary"
+        android:textSize="13sp"
+        android:layout_marginTop="6dp"/>
+
+    <TextView
+        android:id="@+id/pane_detail_desc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Select a result on the left to preview it here."
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textSize="14sp"
+        android:layout_marginTop="10dp"
+        android:maxLines="8"
+        android:ellipsize="end"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="20dp">
+
+        <Button
+            android:id="@+id/pane_detail_primary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Open"
+            android:textColor="?attr/colorOnPrimary"
+            android:backgroundTint="?attr/colorPrimary"
+            android:visibility="gone"/>
+
+        <Button
+            android:id="@+id/pane_detail_secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Import"
+            android:textColor="?attr/colorPrimary"
+            android:backgroundTint="?attr/colorSurfaceContainer"
+            android:layout_marginStart="10dp"
+            android:visibility="gone"/>
+    </LinearLayout>
+</LinearLayout>

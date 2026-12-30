@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Extracted pane, included by both the portrait and the two-pane landscape layouts so both share the same view ids. -->
+        <!-- INSTALLED TAB -->
+        <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+            android:id="@+id/layout_installed"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:orientation="horizontal"
+                android:background="?attr/colorSurfaceContainer">
+                <TextView
+                    android:id="@+id/installed_tab_mods"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Mods"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:gravity="center"/>
+                <TextView
+                    android:id="@+id/installed_tab_shaders"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Shaders"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="13sp"
+                    android:gravity="center"/>
+                <TextView
+                    android:id="@+id/installed_tab_resourcepacks"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Res Packs"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="13sp"
+                    android:gravity="center"/>
+                <TextView
+                    android:id="@+id/installed_tab_worlds"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Worlds"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="13sp"
+                    android:gravity="center"/>
+                <TextView
+                    android:id="@+id/installed_tab_screenshots"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="Shots"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="13sp"
+                    android:gravity="center"/>
+
+            </LinearLayout>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="?attr/colorPrimary"/>
+            <!-- Toolbar row 1: file count + check updates -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="12dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="4dp">
+                <Button
+                    android:id="@+id/btn_datapacks_back"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:text="&#8592; Worlds"
+                    android:textSize="11sp"
+                    android:textColor="?attr/colorPrimary"
+                    android:backgroundTint="?attr/colorSurfaceContainer"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:layout_marginEnd="8dp"
+                    android:visibility="gone"/>
+                <TextView
+                    android:id="@+id/tv_installed_count"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="0 files"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="12sp"/>
+                <Button
+                    android:id="@+id/btn_import_content"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:text="Import"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="11sp"
+                    android:backgroundTint="?attr/colorSurfaceContainer"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:layout_marginEnd="6dp"/>
+                <Button
+                    android:id="@+id/btn_update_all"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:text="Update All"
+                    android:textColor="?attr/colorOnPrimary"
+                    android:textSize="11sp"
+                    android:backgroundTint="?attr/colorPrimary"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:layout_marginEnd="6dp"
+                    android:visibility="gone"/>
+                <Button
+                    android:id="@+id/btn_check_updates"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:text="Check Updates"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="11sp"
+                    android:backgroundTint="?attr/colorSurfaceContainer"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"/>
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/installed_recycler"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="16dp"/>
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/worlds_recycler"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="16dp"
+                android:visibility="gone"/>
+
+            <TextView
+                android:id="@+id/empty_worlds"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="No worlds found in saves\nImport a world zip to add one"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="15sp"
+                android:gravity="center"
+                android:padding="32dp"
+                android:visibility="gone"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/screenshots_recycler"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:padding="8dp"
+                android:visibility="gone"/>
+
+            <TextView
+                android:id="@+id/empty_screenshots"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="No screenshots yet"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="15sp"
+                android:gravity="center"
+                android:padding="32dp"
+                android:visibility="gone"/>
+
+            <!-- Shown while refreshInstalled() is reading the instance folder in the
+                 background — replaces the old behavior of just showing nothing (or, for
+                 large mod folders, a noticeable stall) while the list populated. -->
+            <LinearLayout
+                android:id="@+id/installed_loading"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:visibility="gone">
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:indeterminate="true"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Loading content…"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="13sp"
+                    android:layout_marginTop="12dp"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/empty_installed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="No mods installed yet"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="15sp"
+                android:gravity="center"
+                android:padding="32dp"
+                android:visibility="gone"/>
+
+        </LinearLayout>

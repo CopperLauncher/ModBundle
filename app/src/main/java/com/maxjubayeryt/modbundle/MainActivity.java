@@ -34,6 +34,12 @@ import com.maxjubayeryt.modbundle.ui.InstalledModsAdapter;
 import com.maxjubayeryt.modbundle.ui.ModAdapter;
 import com.maxjubayeryt.modbundle.ui.InstanceAdapter;
 import com.maxjubayeryt.modbundle.ui.VersionAdapter;
+import com.maxjubayeryt.modbundle.ui.WorldAdapter;
+import com.maxjubayeryt.modbundle.ui.ScreenshotAdapter;
+import com.maxjubayeryt.modbundle.utils.AnimationManager;
+import com.maxjubayeryt.modbundle.utils.ThemeManager;
+import com.maxjubayeryt.modbundle.utils.WorldFileUtils;
+import androidx.recyclerview.widget.GridLayoutManager;
 import android.view.LayoutInflater;
 import java.util.ArrayList;
 import com.maxjubayeryt.modbundle.utils.ModDownloader;
@@ -47,6 +53,7 @@ public class MainActivity extends AppCompatActivity {
 
     private static final int REQUEST_FOLDER = 3001;
     private static final int REQUEST_LOGO = 3002;
+    private static final int REQUEST_IMPORT = 3003;
 
     // Views
     private View layoutBrowse, layoutInstalled, layoutSettings, layoutInstances;
@@ -75,7 +82,21 @@ public class MainActivity extends AppCompatActivity {
     // currently selected game version/loader instead of a live Spinner selection.
     private String currentGameVersion = "";
     private String currentLoader = "";
-    private TextView installedTabMods, installedTabShaders, installedTabResourcepacks, tvInstalledCount;
+    private TextView installedTabMods, installedTabShaders, installedTabResourcepacks, installedTabWorlds, installedTabScreenshots, tvInstalledCount;
+    private Button btnImportContent, btnDatapacksBack;
+    private RecyclerView worldsRecycler, screenshotsRecycler;
+    private TextView emptyWorlds, emptyScreenshots;
+    private WorldAdapter worldAdapter;
+    private ScreenshotAdapter screenshotAdapter;
+    private String currentWorld;
+    private String currentTab = "browse";
+    private String importRequestType;
+    // Two-pane landscape detail preview (null in portrait, where detail opens full-screen)
+    private View paneDetail;
+    private ImageView paneDetailIcon;
+    private TextView paneDetailTitle, paneDetailMeta, paneDetailDesc;
+    private Button paneDetailPrimary, paneDetailSecondary;
+    private Runnable panePrimaryAction, paneSecondaryAction;
     private String currentInstalledType = "mods";
     private android.widget.Button btnCheckUpdates;
     private android.widget.Button btnUpdateAll;
@@ -178,7 +199,28 @@ public class MainActivity extends AppCompatActivity {
         tvInstalledCount = findViewById(R.id.tv_installed_count);
         btnCheckUpdates = findViewById(R.id.btn_check_updates);
         btnUpdateAll = findViewById(R.id.btn_update_all);
+        installedTabWorlds = findViewById(R.id.installed_tab_worlds);
+        installedTabScreenshots = findViewById(R.id.installed_tab_screenshots);
+        btnImportContent = findViewById(R.id.btn_import_content);
+        btnDatapacksBack = findViewById(R.id.btn_datapacks_back);
+        worldsRecycler = findViewById(R.id.worlds_recycler);
+        screenshotsRecycler = findViewById(R.id.screenshots_recycler);
+        emptyWorlds = findViewById(R.id.empty_worlds);
+        emptyScreenshots = findViewById(R.id.empty_screenshots);
+        paneDetail = findViewById(R.id.pane_detail);
+        if (paneDetail != null) {
+            paneDetailIcon = paneDetail.findViewById(R.id.pane_detail_icon);
+            paneDetailTitle = paneDetail.findViewById(R.id.pane_detail_title);
+            paneDetailMeta = paneDetail.findViewById(R.id.pane_detail_meta);
+            paneDetailDesc = paneDetail.findViewById(R.id.pane_detail_desc);
+            paneDetailPrimary = paneDetail.findViewById(R.id.pane_detail_primary);
+            paneDetailSecondary = paneDetail.findViewById(R.id.pane_detail_secondary);
+            if (paneDetailPrimary != null) paneDetailPrimary.setOnClickListener(v -> { if (panePrimaryAction != null) panePrimaryAction.run(); });
+            if (paneDetailSecondary != null) paneDetailSecondary.setOnClickListener(v -> { if (paneSecondaryAction != null) paneSecondaryAction.run(); });
+        }
     }
+
+    private boolean isTwoPane() { return paneDetail != null; }
 
     private void setupBottomNav() {
         BottomNavigationView nav = findViewById(R.id.bottom_nav);
@@ -219,10 +261,32 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void showTab(String tab) {
-        layoutBrowse.setVisibility("browse".equals(tab) ? View.VISIBLE : View.GONE);
-        layoutInstalled.setVisibility("installed".equals(tab) ? View.VISIBLE : View.GONE);
+        currentTab = tab;
+        boolean browse = "browse".equals(tab);
+        boolean installed = "installed".equals(tab);
+        layoutBrowse.setVisibility(browse ? View.VISIBLE : View.GONE);
+        layoutInstalled.setVisibility(installed ? View.VISIBLE : View.GONE);
         layoutSettings.setVisibility("settings".equals(tab) ? View.VISIBLE : View.GONE);
         if (layoutInstances != null) layoutInstances.setVisibility("instances".equals(tab) ? View.VISIBLE : View.GONE);
+        if (browse) AnimationManager.enter(layoutBrowse);
+        if (installed) AnimationManager.enter(layoutInstalled);
+        if (isTwoPane()) {
+            paneDetail.setVisibility((browse || installed) ? View.VISIBLE : View.GONE);
+            if (browse) {
+                if (modResults != null && !modResults.isEmpty()) showBrowsePreview(modResults.get(0));
+                else showDetailPlaceholder();
+            } else if (installed) {
+                showManagePreview();
+            }
+        }
+    }
+
+    private void showDetailPlaceholder() {
+        showDetailPreview(null, null, "Nothing selected", currentProjectType,
+                "Pick a result on the left to preview it here. Use the install button on a row, or Open details for versions and more.",
+                null, null, null, null);
+        if (paneDetailPrimary != null) paneDetailPrimary.setVisibility(View.GONE);
+        if (paneDetailSecondary != null) paneDetailSecondary.setVisibility(View.GONE);
     }
 
     private void setupFilters() {
@@ -331,6 +395,7 @@ public class MainActivity extends AppCompatActivity {
                 instancesRecycler.setLayoutManager(new LinearLayoutManager(this));
                 instancesRecycler.setHasFixedSize(true);
                 instancesRecycler.setNestedScrollingEnabled(false);
+                instancesRecycler.setItemAnimator(AnimationManager.expressiveItemAnimator());
                 instancesRecycler.setAdapter(instanceAdapter);
             }
             if (btnAddInstance != null) btnAddInstance.setOnClickListener(v -> openFolderPicker());
@@ -800,21 +865,15 @@ public class MainActivity extends AppCompatActivity {
             }
             public void onModClick(com.maxjubayeryt.modbundle.model.ModResult mod) {
                 if (!prefs.hasInstanceFolder()) { showFolderPickerPrompt(); return; }
-                String modJson = new com.google.gson.Gson().toJson(mod);
-                Intent intent = new Intent(MainActivity.this, ModDetailActivity.class);
-                intent.putExtra(ModDetailActivity.EXTRA_MOD, modJson);
-                intent.putExtra(ModDetailActivity.EXTRA_PROJECT_TYPE, currentProjectType);
-                intent.putExtra(ModDetailActivity.EXTRA_SOURCE, mod.source);
-                intent.putExtra("game_version", getSelectedVersion());
-                intent.putExtra("loader", getSelectedLoader());
-                intent.putExtra("include_snapshots", includeSnapshots);
-                startActivity(intent);
+                if (isTwoPane()) { showBrowsePreview(mod); return; }
+                openDetail(mod);
             }
         });
         browseRecycler.setLayoutManager(new LinearLayoutManager(this));
         browseRecycler.setHasFixedSize(true);
         browseRecycler.setNestedScrollingEnabled(false);
         browseRecycler.setAdapter(modAdapter);
+        browseRecycler.setItemAnimator(AnimationManager.expressiveItemAnimator());
         refreshInstallIndexBinding();
         browseRecycler.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
@@ -832,10 +891,96 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    private void openDetail(com.maxjubayeryt.modbundle.model.ModResult mod) {
+        String modJson = new com.google.gson.Gson().toJson(mod);
+        Intent intent = new Intent(MainActivity.this, ModDetailActivity.class);
+        intent.putExtra(ModDetailActivity.EXTRA_MOD, modJson);
+        intent.putExtra(ModDetailActivity.EXTRA_PROJECT_TYPE, currentProjectType);
+        intent.putExtra(ModDetailActivity.EXTRA_SOURCE, mod.source);
+        intent.putExtra("game_version", getSelectedVersion());
+        intent.putExtra("loader", getSelectedLoader());
+        intent.putExtra("include_snapshots", includeSnapshots);
+        startActivity(intent);
+        AnimationManager.overridePending(this);
+    }
+
+    /** Generic two-pane preview writer: icon is a remote URL, a File, or null (placeholder). */
+    private void showDetailPreview(Object icon, Integer iconRes, String title, String meta, String desc,
+                                   String primaryLabel, Runnable primaryAction,
+                                   String secondaryLabel, Runnable secondaryAction) {
+        if (!isTwoPane()) return;
+        if (paneDetailIcon != null) {
+            paneDetailIcon.setImageResource(R.drawable.ic_mod_default);
+            if (icon instanceof String && !((String) icon).isEmpty()) {
+                com.bumptech.glide.Glide.with(paneDetailIcon.getContext()).load((String) icon)
+                        .centerCrop().placeholder(R.drawable.bg_icon_placeholder).into(paneDetailIcon);
+            } else if (icon instanceof java.io.File) {
+                com.bumptech.glide.Glide.with(paneDetailIcon.getContext()).load((java.io.File) icon)
+                        .centerCrop().placeholder(R.drawable.bg_icon_placeholder).into(paneDetailIcon);
+            } else if (iconRes != null) {
+                paneDetailIcon.setImageResource(iconRes);
+            }
+            AnimationManager.enter(paneDetailIcon);
+        }
+        if (paneDetailTitle != null) paneDetailTitle.setText(title != null ? title : "");
+        if (paneDetailMeta != null) paneDetailMeta.setText(meta != null ? meta : "");
+        if (paneDetailDesc != null) paneDetailDesc.setText(desc != null ? desc : "");
+        panePrimaryAction = primaryAction;
+        paneSecondaryAction = secondaryAction;
+        if (paneDetailPrimary != null) {
+            paneDetailPrimary.setText(primaryLabel != null ? primaryLabel : "Open");
+            paneDetailPrimary.setVisibility(primaryAction != null ? View.VISIBLE : View.GONE);
+        }
+        if (paneDetailSecondary != null) {
+            paneDetailSecondary.setText(secondaryLabel != null ? secondaryLabel : "Import");
+            paneDetailSecondary.setVisibility(secondaryAction != null ? View.VISIBLE : View.GONE);
+        }
+        AnimationManager.enter(paneDetailTitle);
+    }
+
+    private void showBrowsePreview(com.maxjubayeryt.modbundle.model.ModResult mod) {
+        if (mod == null) { showDetailPlaceholder(); return; }
+        String meta = String.format(java.util.Locale.US, "%s · %d downloads · %s",
+                currentProjectType, mod.downloads, mod.source != null ? mod.source : "");
+        showDetailPreview(mod.iconUrl, null, mod.title, meta, mod.description,
+                "Open details", () -> openDetail(mod),
+                "Install", () -> { if (prefs.hasInstanceFolder()) quickInstall(mod); else showFolderPickerPrompt(); });
+    }
+
+    private String installedTypeLabel(String type) {
+        if ("shaderpacks".equals(type)) return "Shader packs";
+        if ("resourcepacks".equals(type)) return "Resource packs";
+        if ("worlds".equals(type)) return "Worlds";
+        if ("screenshots".equals(type)) return "Screenshots";
+        if ("datapacks".equals(type)) return "Datapacks" + (currentWorld != null ? " — " + currentWorld : "");
+        return "Mods";
+    }
+
+    private void showManagePreview() {
+        if (!isTwoPane()) return;
+        String title = installedTypeLabel(currentInstalledType);
+        String meta = tvFolderPath != null && tvFolderPath.getText() != null ? tvFolderPath.getText().toString() : "";
+        String desc;
+        String secondary = "Import file";
+        Runnable secondaryAction = this::launchImport;
+        if ("worlds".equals(currentInstalledType)) desc = "Worlds live in saves/. Open one to manage its datapacks, export it as a zip, or import a world zip.";
+        else if ("screenshots".equals(currentInstalledType)) { desc = "Screenshots from this instance. Tap one to view, share or delete it."; secondary = null; secondaryAction = null; }
+        else if ("datapacks".equals(currentInstalledType)) desc = "Datapacks for this world. Toggle, delete or import .zip datapacks here.";
+        else desc = "Installed " + title.toLowerCase(java.util.Locale.US) + ". Toggle, update, switch version or delete from the list; import a file with the button below.";
+        showDetailPreview(null, "worlds".equals(currentInstalledType) ? R.drawable.ic_world
+                        : "screenshots".equals(currentInstalledType) ? R.drawable.ic_screenshot : R.drawable.ic_installed,
+                title, meta, desc, null, null, secondary, secondaryAction);
+    }
+
     private void setupInstalledRecycler() {
-        installedTabMods.setOnClickListener(v -> { currentInstalledType = "mods"; switchInstalledTab(); refreshInstalled(); });
-        installedTabShaders.setOnClickListener(v -> { currentInstalledType = "shaderpacks"; switchInstalledTab(); refreshInstalled(); });
-        installedTabResourcepacks.setOnClickListener(v -> { currentInstalledType = "resourcepacks"; switchInstalledTab(); refreshInstalled(); });
+        installedTabMods.setOnClickListener(v -> { currentInstalledType = "mods"; currentWorld = null; switchInstalledTab(); refreshInstalled(); });
+        installedTabShaders.setOnClickListener(v -> { currentInstalledType = "shaderpacks"; currentWorld = null; switchInstalledTab(); refreshInstalled(); });
+        installedTabResourcepacks.setOnClickListener(v -> { currentInstalledType = "resourcepacks"; currentWorld = null; switchInstalledTab(); refreshInstalled(); });
+        if (installedTabWorlds != null) installedTabWorlds.setOnClickListener(v -> { currentInstalledType = "worlds"; currentWorld = null; switchInstalledTab(); refreshInstalled(); });
+        if (installedTabScreenshots != null) installedTabScreenshots.setOnClickListener(v -> { currentInstalledType = "screenshots"; currentWorld = null; switchInstalledTab(); refreshInstalled(); });
+        if (btnDatapacksBack != null) btnDatapacksBack.setOnClickListener(v -> { currentInstalledType = "worlds"; currentWorld = null; switchInstalledTab(); refreshInstalled(); });
+        if (btnImportContent != null) btnImportContent.setOnClickListener(v -> launchImport());
+        ensureWorldAndScreenshotAdapters();
 
         installedAdapter = new InstalledModsAdapter(installedMods,
             mod -> {
@@ -909,18 +1054,38 @@ public class MainActivity extends AppCompatActivity {
         installedRecycler.setHasFixedSize(true);
         installedRecycler.setNestedScrollingEnabled(false);
         installedRecycler.setAdapter(installedAdapter);
+        installedRecycler.setItemAnimator(AnimationManager.expressiveItemAnimator());
     }
 
     private void switchInstalledTab() {
-        installedTabMods.setTextColor("mods".equals(currentInstalledType) ? com.maxjubayeryt.modbundle.utils.ThemeColors.primary(installedTabMods) : com.maxjubayeryt.modbundle.utils.ThemeColors.onSurfaceVariant(installedTabMods));
-        installedTabMods.setTypeface(null, "mods".equals(currentInstalledType) ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
-        installedTabShaders.setTextColor("shaderpacks".equals(currentInstalledType) ? com.maxjubayeryt.modbundle.utils.ThemeColors.primary(installedTabShaders) : com.maxjubayeryt.modbundle.utils.ThemeColors.onSurfaceVariant(installedTabShaders));
-        installedTabShaders.setTypeface(null, "shaderpacks".equals(currentInstalledType) ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
-        installedTabResourcepacks.setTextColor("resourcepacks".equals(currentInstalledType) ? com.maxjubayeryt.modbundle.utils.ThemeColors.primary(installedTabResourcepacks) : com.maxjubayeryt.modbundle.utils.ThemeColors.onSurfaceVariant(installedTabResourcepacks));
-        installedTabResourcepacks.setTypeface(null, "resourcepacks".equals(currentInstalledType) ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
-        installedAdapter.setShowDisable(true); // now applies to all content types, not just mods
-        installedAdapter.setCurrentType(currentInstalledType);
-        installedAdapter.notifyDataSetChanged();
+        paintInstalledTab(installedTabMods, "mods");
+        paintInstalledTab(installedTabShaders, "shaderpacks");
+        paintInstalledTab(installedTabResourcepacks, "resourcepacks");
+        paintInstalledTab(installedTabWorlds, "worlds");
+        paintInstalledTab(installedTabScreenshots, "screenshots");
+        boolean listType = "mods".equals(currentInstalledType) || "shaderpacks".equals(currentInstalledType)
+                || "resourcepacks".equals(currentInstalledType) || "datapacks".equals(currentInstalledType);
+        if (installedAdapter != null) {
+            installedAdapter.setShowDisable(true);
+            installedAdapter.setCurrentType("datapacks".equals(currentInstalledType) ? "mods" : currentInstalledType);
+            installedAdapter.notifyDataSetChanged();
+        }
+        if (btnCheckUpdates != null) btnCheckUpdates.setVisibility(listType && !"datapacks".equals(currentInstalledType) ? View.VISIBLE : View.GONE);
+        if (btnUpdateAll != null && !listType) btnUpdateAll.setVisibility(View.GONE);
+        if (btnImportContent != null) {
+            btnImportContent.setVisibility("screenshots".equals(currentInstalledType) ? View.GONE : View.VISIBLE);
+            btnImportContent.setText("worlds".equals(currentInstalledType) ? "Import world" : "Import");
+        }
+        if (btnDatapacksBack != null) btnDatapacksBack.setVisibility("datapacks".equals(currentInstalledType) ? View.VISIBLE : View.GONE);
+        if ("installed".equals(currentTab)) showManagePreview();
+    }
+
+    private void paintInstalledTab(TextView tab, String type) {
+        if (tab == null) return;
+        boolean selected = type.equals(currentInstalledType);
+        tab.setTextColor(selected ? ThemeColors.primary(tab) : ThemeColors.onSurfaceVariant(tab));
+        tab.setTypeface(null, selected ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+        AnimationManager.springPress(tab);
     }
 
     private void setupSettings() {
@@ -958,39 +1123,46 @@ public class MainActivity extends AppCompatActivity {
             });
         }
 
-        // Color scheme: Material You dynamic color (wallpaper-derived, Android 12+ only)
-        // vs. a manual preset that works on any Android version — see ThemeManager.
-        boolean dynamicAvailable = com.google.android.material.color.DynamicColors.isDynamicColorAvailable();
-        com.google.android.material.materialswitch.MaterialSwitch swDynamic = findViewById(R.id.switch_dynamic_color);
+        // Color source: Material You, ModBundle default, a generated preset
+        // scheme, or a custom color with lightness/darkness variants (ThemeManager).
         Spinner spColorPreset = findViewById(R.id.spinner_color_preset);
-        if (swDynamic != null) {
-            swDynamic.setEnabled(dynamicAvailable);
-            swDynamic.setChecked(dynamicAvailable && prefs.getUseDynamicColor());
-            if (!dynamicAvailable) {
-                swDynamic.setText("Material You needs Android 12+");
-            }
-            swDynamic.setOnCheckedChangeListener((btn, checked) -> {
-                if (!btn.isPressed()) return; // ignore the setChecked() call above
-                prefs.saveUseDynamicColor(checked);
-                recreate();
-            });
-        }
+        Button btnCustomColor = findViewById(R.id.btn_custom_color);
+        SeekBar seekLightness = findViewById(R.id.seek_theme_lightness);
+        SeekBar seekDarkness = findViewById(R.id.seek_theme_darkness);
+        View tvLightness = findViewById(R.id.tv_theme_lightness);
+        View tvDarkness = findViewById(R.id.tv_theme_darkness);
+        Runnable updateCustomVisibility = () -> {
+            boolean custom = ThemeManager.SOURCE_CUSTOM.equals(prefs.getColorSource());
+            if (btnCustomColor != null) btnCustomColor.setVisibility(custom ? View.VISIBLE : View.GONE);
+            if (seekLightness != null) seekLightness.setVisibility(custom ? View.VISIBLE : View.GONE);
+            if (seekDarkness != null) seekDarkness.setVisibility(custom ? View.VISIBLE : View.GONE);
+            if (tvLightness != null) tvLightness.setVisibility(custom ? View.VISIBLE : View.GONE);
+            if (tvDarkness != null) tvDarkness.setVisibility(custom ? View.VISIBLE : View.GONE);
+        };
         if (spColorPreset != null) {
-            String[] presetOptions = {"Purple (default)", "Blue", "Green", "Orange", "Pink"};
-            ArrayAdapter<String> presetAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, presetOptions);
+            ArrayAdapter<String> presetAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, ThemeManager.sourceLabels());
             presetAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
             spColorPreset.setAdapter(presetAdapter);
-            spColorPreset.setSelection(prefs.getColorPreset());
+            spColorPreset.setSelection(ThemeManager.indexForSource(prefs.getColorSource()));
             spColorPreset.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 public void onItemSelected(AdapterView<?> a, View v, int position, long id) {
-                    // See the matching comment on the theme spinner above — same fix for
-                    // the same infinite-recreate() cause.
-                    if (position == prefs.getColorPreset()) return;
-                    prefs.saveColorPreset(position);
+                    String source = ThemeManager.sourceForIndex(position);
+                    if (source.equals(prefs.getColorSource())) { updateCustomVisibility.run(); return; }
+                    prefs.saveColorSource(source);
                     recreate();
                 }
                 public void onNothingSelected(AdapterView<?> a) {}
             });
+        }
+        updateCustomVisibility.run();
+        if (btnCustomColor != null) btnCustomColor.setOnClickListener(v -> showCustomColorDialog());
+        if (seekLightness != null) {
+            seekLightness.setProgress(prefs.getCustomLightness() + 2);
+            seekLightness.setOnSeekBarChangeListener(themeSeekListener(true));
+        }
+        if (seekDarkness != null) {
+            seekDarkness.setProgress(prefs.getCustomDarkness());
+            seekDarkness.setOnSeekBarChangeListener(themeSeekListener(false));
         }
 
         int[] linkIds = {
@@ -1046,6 +1218,7 @@ public class MainActivity extends AppCompatActivity {
                     } else {
                         emptyBrowse.setVisibility(android.view.View.GONE);
                         modAdapter.getMods().addAll(results); modAdapter.notifyDataSetChanged();
+                        if (reset && isTwoPane() && !results.isEmpty()) showBrowsePreview(results.get(0));
                         currentOffset += results.size();
                     }
                 });
@@ -1067,6 +1240,7 @@ public class MainActivity extends AppCompatActivity {
                         }
                         modResults.addAll(result.hits);
                         modAdapter.notifyDataSetChanged();
+                        if (reset && isTwoPane() && !modResults.isEmpty()) showBrowsePreview(modResults.get(0));
                         currentOffset += result.hits.size();
                         hasMoreResults = currentOffset < result.totalHits;
                     } else {
@@ -1265,6 +1439,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void checkUpdates() {
+        if ("datapacks".equals(currentInstalledType)) {
+            Toast.makeText(this, "Datapack updates aren't supported yet", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (!"mods".equals(currentInstalledType) && !"shaderpacks".equals(currentInstalledType) && !"resourcepacks".equals(currentInstalledType)) return;
         btnCheckUpdates.setEnabled(false);
         btnCheckUpdates.setText("Checking...");
         if (btnUpdateAll != null) btnUpdateAll.setVisibility(View.GONE);
@@ -1359,6 +1538,10 @@ public class MainActivity extends AppCompatActivity {
      * VersionAdapter the browse screen uses to list and pick a version to switch to.
      */
     private void showSwitchVersionDialog(Object mod) {
+        if ("datapacks".equals(currentInstalledType)) {
+            Toast.makeText(this, "Version switching isn't available for datapacks", Toast.LENGTH_SHORT).show();
+            return;
+        }
         String fileName = (mod instanceof androidx.documentfile.provider.DocumentFile)
                 ? ((androidx.documentfile.provider.DocumentFile) mod).getName()
                 : ((java.io.File) mod).getName();
@@ -1607,6 +1790,10 @@ public class MainActivity extends AppCompatActivity {
         // captured up front so a stale result from a since-abandoned tab switch is dropped
         // instead of overwriting the list for whichever tab is now showing.
         final String requestedType = currentInstalledType;
+        if ("worlds".equals(requestedType)) { refreshWorlds(); return; }
+        if ("screenshots".equals(requestedType)) { refreshScreenshots(); return; }
+        final String listFolder = "datapacks".equals(requestedType) && currentWorld != null
+                ? "saves/" + currentWorld + "/datapacks" : requestedType;
         // Only show the loading placeholder for a genuinely empty first load. For a quick
         // refresh after pausing/updating/deleting one item, the list already has data —
         // showing the recycler AND the loading placeholder at the same time (both as
@@ -1624,11 +1811,15 @@ public class MainActivity extends AppCompatActivity {
             try {
                 Uri instanceUri = prefs.getInstanceUri();
                 if (instanceUri != null && "content".equals(instanceUri.getScheme())) {
-                    if (!listContentFast(instanceUri, requestedType, collected)) {
+                    if ("datapacks".equals(requestedType) || !listContentFast(instanceUri, requestedType, collected)) {
                         // Slow path, only if the bulk query isn't usable for this provider.
                         androidx.documentfile.provider.DocumentFile instanceDir = androidx.documentfile.provider.DocumentFile.fromTreeUri(this, instanceUri);
                         if (instanceDir != null) {
-                            androidx.documentfile.provider.DocumentFile subDir = instanceDir.findFile(requestedType);
+                            androidx.documentfile.provider.DocumentFile subDir = instanceDir;
+                            for (String segment : listFolder.split("/")) {
+                                if (subDir == null) break;
+                                subDir = subDir.findFile(segment);
+                            }
                             if (subDir != null) {
                                 for (androidx.documentfile.provider.DocumentFile f : subDir.listFiles()) {
                                     String name = f.getName();
@@ -1643,7 +1834,7 @@ public class MainActivity extends AppCompatActivity {
                 } else {
                     java.io.File instanceDir2 = getLegacyInstanceDir();
                     if (instanceDir2 != null) {
-                        java.io.File subDir = new java.io.File(instanceDir2, requestedType);
+                        java.io.File subDir = new java.io.File(instanceDir2, listFolder);
                         if (subDir.exists()) {
                             java.io.File[] files = subDir.listFiles();
                             if (files != null) {
@@ -1680,7 +1871,10 @@ public class MainActivity extends AppCompatActivity {
                 installedMods.clear();
                 installedMods.addAll(collected);
                 installedAdapter.notifyDataSetChanged();
-                if (tvInstalledCount != null) tvInstalledCount.setText(installedMods.size() + " files");
+                if (tvInstalledCount != null) tvInstalledCount.setText("datapacks".equals(requestedType) && currentWorld != null
+                        ? currentWorld + ": " + installedMods.size() + " datapacks" : installedMods.size() + " files");
+                emptyInstalled.setText("datapacks".equals(requestedType)
+                        ? "No datapacks in this world yet\nImport a .zip datapack" : "No " + installedTypeLabel(requestedType).toLowerCase(java.util.Locale.US) + " installed yet");
                 emptyInstalled.setVisibility(installedMods.isEmpty() ? View.VISIBLE : View.GONE);
                 // View.post runs after the pending layout/draw pass, i.e. once the list is visible.
                 installedRecycler.post(() -> {
@@ -1690,7 +1884,7 @@ public class MainActivity extends AppCompatActivity {
                 // Identifying files for the Browse "Installed" badges hashes every file; it is
                 // purely background bookkeeping, so let icons/names go first.
                 handler.postDelayed(() -> {
-                    if (requestedType.equals(currentInstalledType)) backfillInstalledIndex(requestedType, collected);
+                    if (requestedType.equals(currentInstalledType) && !"datapacks".equals(requestedType)) backfillInstalledIndex(requestedType, collected);
                 }, 3000);
             });
         });
@@ -1831,6 +2025,408 @@ public class MainActivity extends AppCompatActivity {
         return target;
     }
 
+
+    // ---- Worlds, datapacks, screenshots, import (Installed tab) ----
+
+    private void ensureWorldAndScreenshotAdapters() {
+        if (worldAdapter == null) {
+            worldAdapter = new WorldAdapter(new WorldAdapter.Listener() {
+                public void onWorldClick(WorldAdapter.Entry entry) {
+                    if (isTwoPane()) showWorldPreview(entry); else openDatapacks(entry);
+                }
+                public void onDatapacks(WorldAdapter.Entry entry) { openDatapacks(entry); }
+                public void onExport(WorldAdapter.Entry entry) { exportWorld(entry); }
+                public void onDelete(WorldAdapter.Entry entry) { confirmDeleteWorld(entry); }
+            });
+            if (worldsRecycler != null) {
+                worldsRecycler.setLayoutManager(new LinearLayoutManager(this));
+                worldsRecycler.setItemAnimator(AnimationManager.expressiveItemAnimator());
+                worldsRecycler.setAdapter(worldAdapter);
+            }
+        }
+        if (screenshotAdapter == null) {
+            screenshotAdapter = new ScreenshotAdapter(new ScreenshotAdapter.Listener() {
+                public void onShotClick(java.io.File file) {
+                    if (isTwoPane()) showShotPreview(file); else showScreenshot(file);
+                }
+                public boolean onShotLongClick(java.io.File file) { confirmDeleteScreenshot(file); return true; }
+            });
+            if (screenshotsRecycler != null) {
+                int cols = getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE ? 3 : 2;
+                screenshotsRecycler.setLayoutManager(new GridLayoutManager(this, cols));
+                screenshotsRecycler.setItemAnimator(AnimationManager.expressiveItemAnimator());
+                screenshotsRecycler.setAdapter(screenshotAdapter);
+            }
+        }
+    }
+
+    private void showOnlyInstalledPane(View recycler, View empty) {
+        if (installedRecycler != null) installedRecycler.setVisibility(View.GONE);
+        if (installedLoading != null) installedLoading.setVisibility(View.GONE);
+        if (emptyInstalled != null) emptyInstalled.setVisibility(View.GONE);
+        if (worldsRecycler != null) worldsRecycler.setVisibility(recycler == worldsRecycler ? View.VISIBLE : View.GONE);
+        if (screenshotsRecycler != null) screenshotsRecycler.setVisibility(recycler == screenshotsRecycler ? View.VISIBLE : View.GONE);
+        if (emptyWorlds != null) emptyWorlds.setVisibility(empty == emptyWorlds ? View.VISIBLE : View.GONE);
+        if (emptyScreenshots != null) emptyScreenshots.setVisibility(empty == emptyScreenshots ? View.VISIBLE : View.GONE);
+    }
+
+    private void refreshWorlds() {
+        ensureWorldAndScreenshotAdapters();
+        final String requestedType = currentInstalledType;
+        showOnlyInstalledPane(worldsRecycler, null);
+        if (tvInstalledCount != null) tvInstalledCount.setText("Loading worlds…");
+        sListExecutor.execute(() -> {
+            final java.io.File gameDir = getLegacyInstanceDir();
+            final java.util.List<WorldAdapter.Entry> loaded = new ArrayList<>();
+            String error = null;
+            if (gameDir == null) {
+                error = "Worlds need an instance folder with a file path";
+            } else {
+                for (java.io.File dir : WorldFileUtils.listWorlds(gameDir)) {
+                    loaded.add(new WorldAdapter.Entry(dir, WorldFileUtils.folderSize(dir),
+                            new java.io.File(dir, WorldFileUtils.LEVEL_DAT).lastModified()));
+                }
+            }
+            final String errorText = error;
+            handler.post(() -> {
+                if (!requestedType.equals(currentInstalledType)) return;
+                if (errorText != null) {
+                    Toast.makeText(MainActivity.this, errorText, Toast.LENGTH_LONG).show();
+                    if (emptyWorlds != null) { emptyWorlds.setText(errorText); showOnlyInstalledPane(null, emptyWorlds); }
+                    if (tvInstalledCount != null) tvInstalledCount.setText("0 worlds");
+                    return;
+                }
+                worldAdapter.setEntries(loaded);
+                showOnlyInstalledPane(worldsRecycler, loaded.isEmpty() ? emptyWorlds : null);
+                if (tvInstalledCount != null) tvInstalledCount.setText(loaded.size() + (loaded.size() == 1 ? " world" : " worlds"));
+            });
+        });
+    }
+
+    private void refreshScreenshots() {
+        ensureWorldAndScreenshotAdapters();
+        final String requestedType = currentInstalledType;
+        showOnlyInstalledPane(screenshotsRecycler, null);
+        if (tvInstalledCount != null) tvInstalledCount.setText("Loading screenshots…");
+        sListExecutor.execute(() -> {
+            final java.io.File gameDir = getLegacyInstanceDir();
+            final java.util.List<java.io.File> loaded = new ArrayList<>();
+            String error = null;
+            if (gameDir == null) error = "Screenshots need an instance folder with a file path";
+            else loaded.addAll(Arrays.asList(WorldFileUtils.listScreenshots(gameDir)));
+            final String errorText = error;
+            handler.post(() -> {
+                if (!requestedType.equals(currentInstalledType)) return;
+                if (errorText != null) {
+                    Toast.makeText(MainActivity.this, errorText, Toast.LENGTH_LONG).show();
+                    if (emptyScreenshots != null) { emptyScreenshots.setText(errorText); showOnlyInstalledPane(null, emptyScreenshots); }
+                    if (tvInstalledCount != null) tvInstalledCount.setText("0 screenshots");
+                    return;
+                }
+                screenshotAdapter.setShots(loaded);
+                showOnlyInstalledPane(screenshotsRecycler, loaded.isEmpty() ? emptyScreenshots : null);
+                if (tvInstalledCount != null) tvInstalledCount.setText(loaded.size() + (loaded.size() == 1 ? " screenshot" : " screenshots"));
+            });
+        });
+    }
+
+    private void openDatapacks(WorldAdapter.Entry entry) {
+        currentWorld = entry.dir.getName();
+        currentInstalledType = "datapacks";
+        switchInstalledTab();
+        refreshInstalled();
+    }
+
+    private void exportWorld(WorldAdapter.Entry entry) {
+        Toast.makeText(this, "Zipping world…", Toast.LENGTH_SHORT).show();
+        sBgExecutor.execute(() -> {
+            java.io.File zip = new java.io.File(getCacheDir(), entry.dir.getName() + ".zip");
+            try {
+                WorldFileUtils.zipFolder(entry.dir, zip);
+                handler.post(() -> shareFile(zip, "application/zip"));
+            } catch (Exception e) {
+                handler.post(() -> Toast.makeText(MainActivity.this, "Export failed", Toast.LENGTH_SHORT).show());
+            }
+        });
+    }
+
+    private void confirmDeleteWorld(WorldAdapter.Entry entry) {
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle("Delete world?")
+                .setMessage("Delete \"" + entry.dir.getName() + "\" and everything in it, including its datapacks?")
+                .setPositiveButton("Delete", (d, w) -> sBgExecutor.execute(() -> {
+                    WorldFileUtils.deleteRecursively(entry.dir);
+                    handler.post(() -> refreshWorlds());
+                }))
+                .setNegativeButton("Cancel", null).show();
+    }
+
+    private void confirmDeleteScreenshot(java.io.File file) {
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle("Delete screenshot?")
+                .setMessage("Delete \"" + file.getName() + "\"?")
+                .setPositiveButton("Delete", (d, w) -> {
+                    if (file.delete()) refreshScreenshots();
+                })
+                .setNegativeButton("Cancel", null).show();
+    }
+
+    private void shareFile(java.io.File file, String mime) {
+        try {
+            Uri uri = androidx.core.content.FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", file);
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType(mime);
+            send.putExtra(Intent.EXTRA_STREAM, uri);
+            send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(Intent.createChooser(send, "Share"));
+        } catch (Exception e) {
+            Toast.makeText(this, "Couldn't share this file", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void showScreenshot(java.io.File file) {
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(0xF2000000);
+        ImageView picture = new ImageView(this);
+        picture.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        root.addView(picture, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        com.bumptech.glide.Glide.with(this).load(file).into(picture);
+
+        android.app.Dialog dialog = new android.app.Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(android.view.Gravity.CENTER);
+        bar.setBackgroundColor(0x80000000);
+        Button share = new Button(this);
+        share.setText("Share");
+        share.setOnClickListener(v -> shareFile(file, "image/*"));
+        Button delete = new Button(this);
+        delete.setText("Delete");
+        delete.setOnClickListener(v -> new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle("Delete screenshot?")
+                .setMessage("Delete \"" + file.getName() + "\"?")
+                .setPositiveButton("Delete", (d2, w2) -> { if (file.delete()) { dialog.dismiss(); refreshScreenshots(); } })
+                .setNegativeButton("Cancel", null).show());
+        int margin = (int) (8 * getResources().getDisplayMetrics().density);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(margin, margin, margin, margin);
+        bar.addView(share, lp);
+        bar.addView(delete, lp);
+        root.addView(bar, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, android.view.Gravity.BOTTOM));
+        dialog.setContentView(root);
+        picture.setOnClickListener(v -> dialog.dismiss());
+        dialog.show();
+    }
+
+    private void showWorldPreview(WorldAdapter.Entry entry) {
+        String meta = android.text.format.Formatter.formatShortFileSize(this, entry.size) + " · "
+                + java.text.DateFormat.getMediumDateFormat(this).format(new java.util.Date(entry.lastPlayed));
+        showDetailPreview(new java.io.File(entry.dir, "icon.png"), R.drawable.ic_world, entry.dir.getName(), meta,
+                entry.dir.getAbsolutePath(),
+                "Datapacks", () -> openDatapacks(entry),
+                "Export", () -> exportWorld(entry));
+    }
+
+    private void showShotPreview(java.io.File file) {
+        String meta = android.text.format.Formatter.formatShortFileSize(this, file.length()) + " · "
+                + java.text.DateFormat.getMediumDateFormat(this).format(new java.util.Date(file.lastModified()));
+        showDetailPreview(file, null, file.getName(), meta, file.getAbsolutePath(),
+                "Share", () -> shareFile(file, "image/*"),
+                "Delete", () -> confirmDeleteScreenshot(file));
+    }
+
+    // ---- Import downloaded/local content files into the current Installed tab ----
+
+    private String requiredExtensionFor(String type) {
+        if ("mods".equals(type)) return ".jar";
+        return ".zip";
+    }
+
+    private File importDestDir(String type, File gameDir) {
+        if ("worlds".equals(type)) return WorldFileUtils.savesDir(gameDir);
+        if ("datapacks".equals(type) && currentWorld != null) return WorldFileUtils.datapacksDir(gameDir, currentWorld);
+        return new File(gameDir, type);
+    }
+
+    private void launchImport() {
+        if ("screenshots".equals(currentInstalledType)) return;
+        if ("datapacks".equals(currentInstalledType) && currentWorld == null) {
+            Toast.makeText(this, "Open a world first to import its datapacks", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        importRequestType = currentInstalledType;
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("*/*");
+        intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/zip", "application/java-archive", "application/octet-stream"});
+        startActivityForResult(intent, REQUEST_IMPORT);
+    }
+
+    private String queryDisplayName(Uri uri) {
+        String name = null;
+        try (android.database.Cursor c = getContentResolver().query(uri,
+                new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (c != null && c.moveToFirst()) name = c.getString(0);
+        } catch (Exception ignored) {}
+        if (name == null) name = uri.getLastPathSegment();
+        return name != null ? name : "imported.zip";
+    }
+
+    private void onImportPicked(Uri uri) {
+        if (uri == null) return;
+        final String type = importRequestType != null ? importRequestType : currentInstalledType;
+        final String pickedName = queryDisplayName(uri);
+        final String ext = requiredExtensionFor(type);
+        if (!pickedName.toLowerCase(java.util.Locale.US).endsWith(ext)) {
+            Toast.makeText(this, "Expected a " + ext + " file for " + installedTypeLabel(type), Toast.LENGTH_LONG).show();
+            return;
+        }
+        Toast.makeText(this, "Importing…", Toast.LENGTH_SHORT).show();
+        sBgExecutor.execute(() -> {
+            boolean ok = false;
+            String error = null;
+            try {
+                java.io.File gameDir = getLegacyInstanceDir();
+                if (gameDir != null) {
+                    if ("worlds".equals(type)) {
+                        java.io.File temp = new java.io.File(getCacheDir(), "world_import_" + System.nanoTime() + ".zip");
+                        try (java.io.InputStream in = getContentResolver().openInputStream(uri);
+                             java.io.OutputStream out = new java.io.FileOutputStream(temp)) {
+                            if (in == null) throw new java.io.IOException("Could not open the file");
+                            WorldFileUtils.copy(in, out);
+                        }
+                        WorldFileUtils.extractWorldZip(temp, WorldFileUtils.savesDir(gameDir), "World");
+                        temp.delete();
+                        ok = true;
+                    } else {
+                        java.io.File dir = importDestDir(type, gameDir);
+                        if (!dir.exists()) dir.mkdirs();
+                        java.io.File dest = new java.io.File(dir, pickedName);
+                        int n = 1;
+                        while (dest.exists()) {
+                            String base = pickedName.substring(0, pickedName.length() - ext.length());
+                            dest = new java.io.File(dir, base + " (" + (n++) + ")" + ext);
+                        }
+                        try (java.io.InputStream in = getContentResolver().openInputStream(uri);
+                             java.io.OutputStream out = new java.io.FileOutputStream(dest)) {
+                            if (in == null) throw new java.io.IOException("Could not open the file");
+                            WorldFileUtils.copy(in, out);
+                        }
+                        ok = true;
+                    }
+                } else if ("content".equals(prefs.getInstanceUri() != null ? prefs.getInstanceUri().getScheme() : "")) {
+                    ok = importViaSaf(uri, pickedName, type);
+                    if (!ok) error = "Importing worlds needs a file-path instance folder; other content was not imported either";
+                } else {
+                    error = "No instance folder set";
+                }
+            } catch (Exception e) {
+                error = e.getMessage() != null ? e.getMessage() : "Import failed";
+            }
+            final boolean success = ok;
+            final String failText = error;
+            handler.post(() -> {
+                if (success) {
+                    Toast.makeText(MainActivity.this, "Imported " + pickedName, Toast.LENGTH_SHORT).show();
+                    if (currentInstalledType.equals(type)) refreshInstalled();
+                } else {
+                    Toast.makeText(MainActivity.this, failText != null ? failText : "Import failed", Toast.LENGTH_LONG).show();
+                }
+            });
+        });
+    }
+
+    private boolean importViaSaf(Uri uri, String pickedName, String type) throws Exception {
+        if ("worlds".equals(type)) return false;
+        Uri instanceUri = prefs.getInstanceUri();
+        androidx.documentfile.provider.DocumentFile dir = androidx.documentfile.provider.DocumentFile.fromTreeUri(this, instanceUri);
+        if (dir == null) return false;
+        String[] segments = "datapacks".equals(type) && currentWorld != null
+                ? new String[]{"saves", currentWorld, "datapacks"} : new String[]{type};
+        for (String segment : segments) {
+            androidx.documentfile.provider.DocumentFile next = dir.findFile(segment);
+            if (next == null) next = dir.createDirectory(segment);
+            if (next == null) return false;
+            dir = next;
+        }
+        String name = pickedName;
+        String ext = requiredExtensionFor(type);
+        int n = 1;
+        while (dir.findFile(name) != null) {
+            String base = pickedName.substring(0, Math.max(0, pickedName.length() - ext.length()));
+            name = base + " (" + (n++) + ")" + ext;
+        }
+        androidx.documentfile.provider.DocumentFile created = dir.createFile("application/octet-stream", name);
+        if (created == null) return false;
+        try (java.io.InputStream in = getContentResolver().openInputStream(uri);
+             java.io.OutputStream out = getContentResolver().openOutputStream(created.getUri())) {
+            if (in == null || out == null) return false;
+            WorldFileUtils.copy(in, out);
+        }
+        return true;
+    }
+
+    // ---- Custom theme color picker / lightness & darkness ----
+
+    private SeekBar.OnSeekBarChangeListener themeSeekListener(boolean lightness) {
+        return new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar sb, int progress, boolean fromUser) {}
+            public void onStartTrackingTouch(SeekBar sb) {}
+            public void onStopTrackingTouch(SeekBar sb) {
+                if (lightness) {
+                    int v = sb.getProgress() - 2;
+                    if (v != prefs.getCustomLightness()) { prefs.saveCustomLightness(v); recreate(); }
+                } else {
+                    int v = sb.getProgress();
+                    if (v != prefs.getCustomDarkness()) { prefs.saveCustomDarkness(v); recreate(); }
+                }
+            }
+        };
+    }
+
+    private void showCustomColorDialog() {
+        LinearLayout column = new LinearLayout(this);
+        column.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (20 * getResources().getDisplayMetrics().density);
+        column.setPadding(pad, pad, pad, pad);
+        TextView hint = new TextView(this);
+        hint.setText("Pick a hue — the closest generated scheme is applied, then your lightness/darkness settings on top.");
+        hint.setTextColor(ThemeColors.onSurfaceVariant(hint));
+        column.addView(hint);
+        int swatch = (int) (38 * getResources().getDisplayMetrics().density);
+        LinearLayout row = null;
+        final android.app.Dialog[] holder = new android.app.Dialog[1];
+        for (int hue = 0; hue < 360; hue += 10) {
+            if (row == null || row.getChildCount() >= 6) {
+                row = new LinearLayout(this);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                column.addView(row);
+            }
+            final int color = android.graphics.Color.HSVToColor(new float[]{hue, 0.75f, 0.9f});
+            View sw = new View(this);
+            sw.setBackgroundColor(color);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(swatch, swatch);
+            int m = (int) (4 * getResources().getDisplayMetrics().density);
+            lp.setMargins(m, m, m, m);
+            sw.setLayoutParams(lp);
+            sw.setOnClickListener(v -> {
+                prefs.saveCustomColor(color);
+                if (holder[0] != null) holder[0].dismiss();
+                recreate();
+            });
+            AnimationManager.springPress(sw);
+            row.addView(sw);
+        }
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(column);
+        holder[0] = new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle("Custom color")
+                .setView(scroll)
+                .setNegativeButton("Cancel", null)
+                .create();
+        holder[0].show();
+    }
+
     private void openFolderPicker() {
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
@@ -1873,6 +2469,11 @@ public class MainActivity extends AppCompatActivity {
                 instContent = true;
             }
             requestInstanceSetup(saveUri, instPath, instContent, uri);
+            return;
+        }
+
+        if (requestCode == REQUEST_IMPORT && resultCode == RESULT_OK && data != null) {
+            onImportPicked(data.getData());
             return;
         }
 

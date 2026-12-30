@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Extracted pane, included by both the portrait and the two-pane landscape layouts so both share the same view ids. -->
+        <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+            android:id="@+id/layout_browse"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="visible">
+
+            <!-- Search bar + filter button. Tap the filter icon to open a dialog with
+                 source (Modrinth/CurseForge), content type (Mods/Res Packs/Shaders),
+                 version, loader, and the snapshot toggle — replaces the old always-visible
+                 row of toggle buttons and spinners. -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="12dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="8dp"
+                android:background="?attr/colorSurfaceContainer">
+
+                <EditText
+                    android:id="@+id/search_input"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:hint="Search mods…"
+                    android:textColorHint="?attr/colorOnSurfaceVariant"
+                    android:textColor="?attr/colorOnSurface"
+                    android:background="@drawable/bg_search"
+                    android:paddingHorizontal="14dp"
+                    android:singleLine="true"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"/>
+
+                <ImageButton
+                    android:id="@+id/btn_filter"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_marginStart="8dp"
+                    android:src="@drawable/ic_filter"
+                    android:tint="?attr/colorOnSurface"
+                    android:background="@drawable/bg_spinner"
+                    android:padding="11dp"
+                    android:contentDescription="Filters"/>
+            </LinearLayout>
+
+            <!-- Progress -->
+            <ProgressBar
+                android:id="@+id/browse_progress"
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:indeterminate="true"
+                android:indeterminateTint="?attr/colorPrimary"
+                style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                android:visibility="gone"/>
+
+            <!-- Mod List -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/browse_recycler"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:paddingBottom="8dp"/>
+
+            <!-- Empty state -->
+            <TextView
+                android:id="@+id/empty_browse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="No mods found"
+                android:textColor="#666"
+                android:textSize="15sp"
+                android:gravity="center"
+                android:padding="32dp"
+                android:visibility="gone"/>
+
+        </LinearLayout>

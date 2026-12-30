@@ -35,6 +35,9 @@
     <color name="md_on_surface_variant">#4A454E</color>
     <color name="md_surface_container">#F3EDF4</color>
     <color name="md_surface_container_high">#ECE6ED</color>
+    <color name="md_surface_container_lowest">#FFFFFF</color>
+    <color name="md_surface_container_low">#F7F2FA</color>
+    <color name="md_surface_container_highest">#E6E0E9</color>
     <color name="md_outline">#7B757F</color>
     <color name="md_outline_variant">#CBC4CF</color>
     <!-- Not a standard M3 role — kept as a distinct "content is a valid file type" green

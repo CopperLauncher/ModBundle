@@ -34,6 +34,9 @@
     <color name="md_on_surface_variant">#CBC4CF</color>
     <color name="md_surface_container">#211E24</color>
     <color name="md_surface_container_high">#2C2930</color>
+    <color name="md_surface_container_lowest">#0F0D13</color>
+    <color name="md_surface_container_low">#1B181F</color>
+    <color name="md_surface_container_highest">#36323B</color>
     <color name="md_outline">#948E99</color>
     <color name="md_outline_variant">#4A454E</color>
     <color name="md_success">#7DDA9C</color>
