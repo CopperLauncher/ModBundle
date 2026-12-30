@@ -2242,10 +2242,10 @@ public class MainActivity extends AppCompatActivity {
         return ".zip";
     }
 
-    private File importDestDir(String type, File gameDir) {
+    private java.io.File importDestDir(String type, java.io.File gameDir) {
         if ("worlds".equals(type)) return WorldFileUtils.savesDir(gameDir);
         if ("datapacks".equals(type) && currentWorld != null) return WorldFileUtils.datapacksDir(gameDir, currentWorld);
-        return new File(gameDir, type);
+        return new java.io.File(gameDir, type);
     }
 
     private void launchImport() {

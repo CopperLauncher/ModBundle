@@ -58,7 +58,7 @@
         <item name="linearProgressIndicatorStyle">@style/Widget.App.LinearProgress</item>
         <item name="circularProgressIndicatorStyle">@style/Widget.App.CircularProgress</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.App.MaterialAlertDialog</item>
-        <item name="android:windowAnimationStyle">@style/Animation.App.Expressive</item>
+        <item name="android:windowAnimationStyle">@style/AppWindowAnimation</item>
 
         <!-- Legacy MaterialComponents attrs some widgets/libraries still read -->
         <item name="colorPrimaryDark">@color/md_surface</item>

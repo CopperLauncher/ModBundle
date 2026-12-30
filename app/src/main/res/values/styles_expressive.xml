@@ -85,7 +85,7 @@
     </style>
 
     <!-- Window animations: expressive enter (small rise + settle) and exit. -->
-    <style name="Animation.App.Expressive">
+    <style name="AppWindowAnimation">
         <item name="android:windowEnterAnimation">@anim/expressive_enter</item>
         <item name="android:windowExitAnimation">@anim/expressive_exit</item>
         <item name="android:activityOpenEnterAnimation">@anim/expressive_enter</item>

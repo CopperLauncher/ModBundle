@@ -47,7 +47,7 @@ public final class AnimationManager {
     /** Window enter/exit animation for an activity (also declared in AppTheme). */
     public static void applyToActivity(@NonNull Activity activity) {
         try {
-            activity.getWindow().setWindowAnimations(R.style.Animation_App_Expressive);
+            activity.getWindow().setWindowAnimations(R.style.AppWindowAnimation);
         } catch (Exception ignored) {}
     }
 
