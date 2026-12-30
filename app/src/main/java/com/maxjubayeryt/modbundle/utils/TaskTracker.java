@@ -55,6 +55,17 @@ public final class TaskTracker {
 
     public static synchronized int count() { return LABELS.size(); }
 
+    /** Snapshot of running tasks as display strings (label, plus progress when known). */
+    @NonNull
+    public static synchronized java.util.List<String> snapshotLabels() {
+        java.util.List<String> out = new ArrayList<>();
+        for (Map.Entry<String, String> e : LABELS.entrySet()) {
+            Integer progress = PROGRESS.get(e.getKey());
+            out.add(progress != null && progress >= 0 ? e.getValue() + " · " + progress + "%" : e.getValue());
+        }
+        return out;
+    }
+
     @Nullable public static synchronized String latestLabel() {
         String last = null;
         for (String v : LABELS.values()) last = v;

@@ -219,6 +219,7 @@ public class MainActivity extends AppCompatActivity {
             taskPillLabel = taskPill.findViewById(R.id.task_pill_label);
             taskPillCount = taskPill.findViewById(R.id.task_pill_count);
             TaskTracker.addListener(taskPillListener);
+            taskPill.setOnClickListener(v -> showTasksDialog());
             updateTaskPill();
         }
         paneDetail = findViewById(R.id.pane_detail);
@@ -2933,17 +2934,32 @@ public class MainActivity extends AppCompatActivity {
         int count = TaskTracker.count();
         if (count <= 0) { taskPill.setVisibility(View.GONE); return; }
         taskPill.setVisibility(View.VISIBLE);
-        String label = TaskTracker.latestLabel();
-        int progress = TaskTracker.latestProgress();
         if (taskPillLabel != null) {
-            taskPillLabel.setText(label != null ? label : "Working…");
-            if (progress >= 0 && count == 1) taskPillLabel.setText(taskPillLabel.getText() + " · " + progress + "%");
+            if (count > 1) {
+                taskPillLabel.setText(count + " tasks in progress");
+            } else {
+                String label = TaskTracker.latestLabel();
+                int progress = TaskTracker.latestProgress();
+                CharSequence text = label != null ? label : "Working…";
+                if (progress >= 0) text = text + " · " + progress + "%";
+                taskPillLabel.setText(text);
+            }
         }
         if (taskPillCount != null) {
             taskPillCount.setVisibility(count > 1 ? View.VISIBLE : View.GONE);
             taskPillCount.setText(String.valueOf(count));
         }
-        AnimationManager.fadeIn(taskPill);
+    }
+
+    /** Tap on the app-bar task indicator: list everything currently running. */
+    private void showTasksDialog() {
+        java.util.List<String> tasks = TaskTracker.snapshotLabels();
+        if (tasks.isEmpty()) return;
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle("Tasks in progress")
+                .setItems(tasks.toArray(new String[0]), null)
+                .setPositiveButton("Close", null)
+                .show();
     }
 
     @Override

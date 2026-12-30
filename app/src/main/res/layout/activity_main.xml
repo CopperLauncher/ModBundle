@@ -35,6 +35,52 @@
             android:textSize="20sp"
             android:textStyle="bold"
             android:fontFamily="sans-serif-medium"/>
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1"/>
+
+        <!-- Running-tasks indicator in the app bar's empty right side (its own
+             space, never an overlay). Tap it for the list of running tasks. -->
+        <LinearLayout
+            android:id="@+id/task_pill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:visibility="gone">
+
+            <com.maxjubayeryt.modbundle.ui.ExpressiveLoadingView
+                android:id="@+id/task_pill_spinner"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:indeterminate="true"/>
+
+            <TextView
+                android:id="@+id/task_pill_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:maxWidth="170dp"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="12sp"
+                android:maxLines="1"
+                android:ellipsize="end"/>
+
+            <TextView
+                android:id="@+id/task_pill_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_task_count"
+                android:textColor="?attr/colorOnPrimaryContainer"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone"/>
+        </LinearLayout>
 
     </LinearLayout>
     <FrameLayout
@@ -66,47 +112,6 @@
             android:layout_height="match_parent"
             android:visibility="gone"/>
 
-        <!-- Running-tasks pill, top-right (adapted from Copper's task progress):
-             appears while searches, downloads, imports or update checks run. -->
-        <LinearLayout
-            android:id="@+id/task_pill"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="top|end"
-            android:layout_margin="12dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:background="@drawable/bg_task_pill"
-            android:visibility="gone"
-            android:elevation="6dp">
-
-            <com.maxjubayeryt.modbundle.ui.ExpressiveLoadingView
-                android:id="@+id/task_pill_spinner"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:indeterminate="true"/>
-
-            <TextView
-                android:id="@+id/task_pill_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="12sp"
-                android:maxLines="1"
-                android:ellipsize="end"/>
-
-            <TextView
-                android:id="@+id/task_pill_count"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:background="@drawable/bg_task_count"
-                android:textColor="?attr/colorOnPrimaryContainer"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                android:visibility="gone"/>
-        </LinearLayout>
     </FrameLayout>
     <!-- Bottom Navigation -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
