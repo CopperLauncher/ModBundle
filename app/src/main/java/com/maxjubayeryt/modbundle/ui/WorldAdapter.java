@@ -15,7 +15,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.maxjubayeryt.modbundle.R;
 
 import java.io.File;
-import java.text.DateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -60,7 +59,7 @@ public class WorldAdapter extends RecyclerView.Adapter<WorldAdapter.Holder> {
     public void onBindViewHolder(@NonNull Holder holder, int position) {
         Entry entry = entries.get(position);
         holder.name.setText(entry.dir.getName());
-        String played = DateFormat.getMediumDateFormat(holder.itemView.getContext())
+        String played = android.text.format.DateFormat.getMediumDateFormat(holder.itemView.getContext())
                 .format(new Date(entry.lastPlayed));
         holder.info.setText(formatSize(holder.itemView.getContext(), entry.size) + " · " + played);
 

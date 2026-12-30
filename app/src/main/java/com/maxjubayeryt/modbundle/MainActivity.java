@@ -38,6 +38,7 @@ import com.maxjubayeryt.modbundle.ui.WorldAdapter;
 import com.maxjubayeryt.modbundle.ui.ScreenshotAdapter;
 import com.maxjubayeryt.modbundle.utils.AnimationManager;
 import com.maxjubayeryt.modbundle.utils.ThemeManager;
+import com.maxjubayeryt.modbundle.utils.ThemeColors;
 import com.maxjubayeryt.modbundle.utils.WorldFileUtils;
 import androidx.recyclerview.widget.GridLayoutManager;
 import android.view.LayoutInflater;
@@ -2220,7 +2221,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void showWorldPreview(WorldAdapter.Entry entry) {
         String meta = android.text.format.Formatter.formatShortFileSize(this, entry.size) + " · "
-                + java.text.DateFormat.getMediumDateFormat(this).format(new java.util.Date(entry.lastPlayed));
+                + android.text.format.DateFormat.getMediumDateFormat(this).format(new java.util.Date(entry.lastPlayed));
         showDetailPreview(new java.io.File(entry.dir, "icon.png"), R.drawable.ic_world, entry.dir.getName(), meta,
                 entry.dir.getAbsolutePath(),
                 "Datapacks", () -> openDatapacks(entry),
@@ -2229,7 +2230,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void showShotPreview(java.io.File file) {
         String meta = android.text.format.Formatter.formatShortFileSize(this, file.length()) + " · "
-                + java.text.DateFormat.getMediumDateFormat(this).format(new java.util.Date(file.lastModified()));
+                + android.text.format.DateFormat.getMediumDateFormat(this).format(new java.util.Date(file.lastModified()));
         showDetailPreview(file, null, file.getName(), meta, file.getAbsolutePath(),
                 "Share", () -> shareFile(file, "image/*"),
                 "Delete", () -> confirmDeleteScreenshot(file));

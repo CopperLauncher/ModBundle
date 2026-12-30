@@ -1,7 +1,7 @@
 # ModBundle
 
 <p align="center">
-  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.webp" alt="ModBundle Logo" width="120"/>
+  <img src="app/src/main/res/drawable/ic_modbundle_logo.png" alt="ModBundle Logo" width="120"/>
 </p>
 
 A Minecraft mod manager for Android, built for **PojavLauncher** and other mobile Minecraft launchers. Search, download, and manage mods, resource packs, and shader packs directly on your phone.
